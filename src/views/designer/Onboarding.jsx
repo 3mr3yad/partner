@@ -1,7 +1,37 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '../../store/AppStore';
+import { useI18n } from '../../i18n/I18nProvider';
+import { EASE, fadeUp, stagger } from '../../lib/motion';
+import { Page } from '../../components/ui';
+
+function AnimatedCheck() {
+  return (
+    <motion.svg viewBox="0 0 52 52" className="h-20 w-20" initial="hidden" animate="show">
+      <motion.circle
+        cx="26"
+        cy="26"
+        r="24"
+        fill="none"
+        stroke="#39FF88"
+        strokeWidth="2.5"
+        variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.8, ease: EASE } } }}
+      />
+      <motion.path
+        d="M15 27 l7 7 l15 -15"
+        fill="none"
+        stroke="#39FF88"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.5, delay: 0.7, ease: EASE } } }}
+      />
+    </motion.svg>
+  );
+}
 
 export default function Onboarding() {
   const { designer, submitOnboarding, resetOnboarding } = useAppStore();
+  const { t, m } = useI18n();
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -9,77 +39,91 @@ export default function Onboarding() {
   };
 
   return (
-    <section className="max-w-2xl mx-auto">
-      {!designer.onboardingSubmitted ? (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-          <div className="mb-6">
-            <span className="bg-teal-soft text-teal text-xs font-bold px-3 py-1 rounded-full">انضم لنخبة المصممين والمونتيرين</span>
-            <h2 className="text-xl font-extrabold text-navy mt-2">تقديم طلب انضمام كمقدم خدمة</h2>
-            <p className="text-xs text-slate-500 mt-1">نراجع معرض أعمالك خلال 24 ساعة لضمان أعلى جودة لعملاء المنصة</p>
-          </div>
+    <Page className="mx-auto max-w-2xl">
+      <AnimatePresence mode="wait">
+        {!designer.onboardingSubmitted ? (
+          <motion.div
+            key="form"
+            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
+            className="card relative overflow-hidden p-6 sm:p-9"
+          >
+            <div className="absolute -top-24 -end-24 h-64 w-64 animate-blob rounded-full bg-neon/15 blur-3xl"></div>
+            <motion.div variants={stagger(0.07)} initial="hidden" animate="show" className="relative">
+              <motion.span variants={fadeUp} className="kicker">
+                <i className="fa-solid fa-crown"></i> {t('designer.joinBadge')}
+              </motion.span>
+              <motion.h2 variants={fadeUp} className="mt-3 text-2xl font-bold text-white">
+                {t('designer.joinTitle')}
+              </motion.h2>
+              <motion.p variants={fadeUp} className="mt-1 text-sm text-mist">
+                {t('designer.joinSub')}
+              </motion.p>
 
-          <form onSubmit={onSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">الاسم الكامل</label>
-              <input
-                type="text"
-                required
-                placeholder="مثال: كريم محمود"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm"
-              />
+              <motion.div variants={fadeUp} className="mt-5 flex flex-wrap gap-2">
+                {m.designer.perks.map((p) => (
+                  <span key={p} className="flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/85">
+                    <i className="fa-solid fa-circle-check text-neon"></i> {p}
+                  </span>
+                ))}
+              </motion.div>
+
+              <form onSubmit={onSubmit} className="mt-8 space-y-5">
+                <motion.div variants={fadeUp}>
+                  <label className="label">{t('designer.fullName')}</label>
+                  <input type="text" required placeholder={t('designer.fullNamePlaceholder')} className="input" />
+                </motion.div>
+                <motion.div variants={fadeUp} className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="label">{t('designer.specialty')}</label>
+                    <select className="input">
+                      {m.designer.specialties.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label">{t('designer.experience')}</label>
+                    <select className="input">
+                      {m.designer.experiences.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+                </motion.div>
+                <motion.div variants={fadeUp}>
+                  <label className="label">{t('designer.portfolio')}</label>
+                  <input type="url" required dir="ltr" placeholder={t('designer.portfolioPlaceholder')} className="input" />
+                </motion.div>
+                <motion.label variants={fadeUp} className="flex cursor-pointer items-start gap-3 pt-1 text-xs leading-relaxed text-mist">
+                  <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#39FF88]" />
+                  <span>{t('designer.terms')}</span>
+                </motion.label>
+                <motion.button variants={fadeUp} whileTap={{ scale: 0.97 }} type="submit" className="btn-neon w-full py-3.5 text-sm">
+                  <i className="fa-solid fa-paper-plane"></i> {t('designer.submitJoin')}
+                </motion.button>
+              </form>
+            </motion.div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="done"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 240, damping: 20 }}
+            className="card relative space-y-4 overflow-hidden border-neon/30 p-10 text-center"
+          >
+            <div className="absolute -top-24 start-0 end-0 mx-auto h-56 w-56 rounded-full bg-neon/20 blur-3xl"></div>
+            <div className="relative mx-auto grid w-fit place-items-center">
+              <AnimatedCheck />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-navy mb-1.5">التخصص الأساسي</label>
-                <select className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm bg-white">
-                  <option>فيديو إيديتور (مونتاج وريلز)</option>
-                  <option>مصمم سوشيال ميديا</option>
-                  <option>مصمم هوية بصرية ولوجو</option>
-                  <option>موشن جرافيك</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-navy mb-1.5">سنوات الخبرة</label>
-                <select className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm bg-white">
-                  <option>1 - 2 سنة</option>
-                  <option>3 - 5 سنوات</option>
-                  <option>أكثر من 5 سنوات</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-navy mb-1.5">رابط معرض الأعمال (Behance / Dribbble / Google Drive)</label>
-              <input
-                type="url"
-                required
-                placeholder="https://behance.net/yourportfolio"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm"
-              />
-            </div>
-            <label className="flex items-start gap-2.5 text-xs text-slate-600 pt-1">
-              <input type="checkbox" required className="mt-0.5 accent-teal" />
-              <span>أوافق على شروط المنصة، بما في ذلك عدم التواصل المباشر مع العملاء خارج المنصة والالتزام بمواعيد التسليم.</span>
-            </label>
-            <button type="submit" className="w-full bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-xl text-sm shadow transition">
-              إرسال الطلب للمراجعة
+            <h3 className="relative text-xl font-bold text-white">{t('designer.reviewTitle')}</h3>
+            <p className="relative mx-auto max-w-md text-sm leading-relaxed text-mist">{t('designer.reviewText')}</p>
+            <button onClick={resetOnboarding} className="relative text-xs font-bold text-neon underline-offset-4 hover:underline">
+              {t('designer.another')}
             </button>
-          </form>
-        </div>
-      ) : (
-        <div className="bg-white rounded-3xl border border-teal/40 p-8 text-center shadow-sm space-y-4">
-          <div className="w-16 h-16 mx-auto rounded-full bg-teal-soft text-teal flex items-center justify-center text-3xl">
-            <i className="fa-solid fa-user-clock"></i>
-          </div>
-          <h3 className="text-xl font-extrabold text-navy">حسابك قيد المراجعة من فريق الجودة!</h3>
-          <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-            شكراً لانضمامك إلى «فريم». يقوم فريق الجودة حالياً بمراجعة معرض أعمالك، وسنرسل لك إشعاراً فور تفعيل حسابك للبدء في
-            استلام الطلبات.
-          </p>
-          <button onClick={resetOnboarding} className="text-teal font-bold text-xs underline">
-            تقديم طلب آخر
-          </button>
-        </div>
-      )}
-    </section>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Page>
   );
 }

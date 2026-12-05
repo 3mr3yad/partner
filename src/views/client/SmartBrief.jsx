@@ -1,93 +1,148 @@
 import { useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '../../store/AppStore';
+import { useI18n } from '../../i18n/I18nProvider';
 import {
   AUDIENCES,
-  BRIEF_STEP_TITLES,
+  DETAIL_GROUPS,
   EXPRESS_FEE,
   INDUSTRIES,
   MOODS,
   PAYMENT_METHODS,
   SERVICES,
-  SERVICE_DETAIL_GROUPS,
   SOURCE_FILES_FEE,
   detailGroupKey,
 } from '../../data/content';
-import { cx, egp, fmt, mmss } from '../../lib/format';
+import { cx, fmt, mmss } from '../../lib/format';
+import { EASE } from '../../lib/motion';
+import { BackArrow, CountUp, ForwardArrow, Page } from '../../components/ui';
 
-const CHIP_ON = 'bg-teal text-white';
-const CHIP_OFF = 'bg-slate-100 text-slate-600';
+/* ---------- Small building blocks ---------- */
+function Chip({ on, onClick, children, shape = 'pill' }) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileTap={{ scale: 0.93 }}
+      className={cx('chip relative', shape === 'tile' && 'rounded-2xl px-3 py-3.5', on ? 'chip-on' : 'chip-off')}
+    >
+      <span className="flex items-center justify-center gap-1.5">
+        <AnimatePresence initial={false}>
+          {on && (
+            <motion.i
+              className="fa-solid fa-check text-[10px]"
+              initial={{ scale: 0, width: 0 }}
+              animate={{ scale: 1, width: 'auto' }}
+              exit={{ scale: 0, width: 0 }}
+            />
+          )}
+        </AnimatePresence>
+        {children}
+      </span>
+    </motion.button>
+  );
+}
 
-/* ---------------- STEP 1: Basics ---------------- */
+function OptionCard({ selected, onSelect, children, className, type = 'radio' }) {
+  return (
+    <motion.label
+      whileTap={{ scale: 0.98 }}
+      className={cx(
+        'relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 transition-all duration-300',
+        selected ? 'border-neon bg-neon/[0.07] shadow-neon-sm' : 'border-white/10 bg-white/[0.03] hover:border-white/25',
+        className
+      )}
+    >
+      <input type={type} checked={selected} onChange={onSelect} className="sr-only" />
+      {children}
+      <span
+        className={cx(
+          'grid h-5 w-5 shrink-0 place-items-center border-2 transition-all duration-300',
+          type === 'radio' ? 'rounded-full' : 'rounded-md',
+          selected ? 'border-neon bg-neon' : 'border-white/25'
+        )}
+      >
+        {selected && <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }} className="fa-solid fa-check text-[9px] text-night" />}
+      </span>
+    </motion.label>
+  );
+}
+
+/* ---------- STEP 1: Basics ---------- */
 function StepBasics() {
   const { brief, patchBrief, setBriefService, toggleAudience } = useAppStore();
+  const { t } = useI18n();
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">نوع الخدمة المطلوبة</label>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <label className="label">{t('brief.serviceLabel')}</label>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SERVICES.map((svc) => {
             const selected = brief.service === svc.id;
             return (
-              <button
+              <motion.button
                 key={svc.id}
                 type="button"
                 onClick={() => setBriefService(svc.id)}
-                className={
-                  selected
-                    ? 'svc-btn p-3 rounded-xl border-2 border-teal bg-teal-soft text-navy font-bold text-xs flex flex-col items-center gap-1.5'
-                    : 'svc-btn p-3 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs flex flex-col items-center gap-1.5 hover:border-teal'
-                }
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.96 }}
+                className={cx(
+                  'relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 text-xs font-bold transition-colors duration-300',
+                  selected ? 'border-neon bg-neon/[0.08] text-white shadow-neon-sm' : 'border-white/10 bg-white/[0.03] text-mist hover:border-white/25'
+                )}
               >
-                <i className={cx('fa-solid', svc.icon, selected ? 'text-teal' : 'text-slate-400', 'text-base')}></i> {svc.shortTitle}
-              </button>
+                <span
+                  className={cx(
+                    'grid h-11 w-11 place-items-center rounded-xl text-base transition-all duration-300',
+                    selected ? `bg-gradient-to-br ${svc.tint} text-night` : 'bg-white/5 text-mist'
+                  )}
+                >
+                  <i className={`fa-solid ${svc.icon}`}></i>
+                </span>
+                {t(`services.${svc.id}.short`)}
+                {selected && (
+                  <motion.span
+                    layoutId="svc-check"
+                    className="absolute -top-2 -end-2 grid h-6 w-6 place-items-center rounded-full bg-neon text-[10px] text-night shadow-neon-sm"
+                  >
+                    <i className="fa-solid fa-check"></i>
+                  </motion.span>
+                )}
+              </motion.button>
             );
           })}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">اسم المشروع / البراند</label>
+        <label className="label">{t('brief.brandLabel')}</label>
         <input
           type="text"
-          value={brief.brandName}
+          value={brief.brandName ?? t('brief.defaultBrand')}
           onChange={(e) => patchBrief({ brandName: e.target.value })}
-          placeholder="مثال: براند كايرو وير / عيادة سمايل"
-          className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal focus:ring-2 focus:ring-teal/20 outline-none text-sm"
+          placeholder={t('brief.brandPlaceholder')}
+          className="input"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">مجال العمل</label>
+        <label className="label">{t('brief.industryLabel')}</label>
         <div className="flex flex-wrap gap-2">
           {INDUSTRIES.map((ind) => (
-            <button
-              key={ind}
-              type="button"
-              onClick={() => patchBrief({ industry: ind })}
-              className={
-                brief.industry === ind
-                  ? 'ind-chip px-4 py-2 rounded-full text-xs font-bold bg-navy text-white'
-                  : 'ind-chip px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }
-            >
-              {ind}
-            </button>
+            <Chip key={ind} on={brief.industry === ind} onClick={() => patchBrief({ industry: ind })}>
+              {t(`brief.industries.${ind}`)}
+            </Chip>
           ))}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">الجمهور المستهدف (يمكن اختيار أكثر من فئة)</label>
+        <label className="label">{t('brief.audienceLabel')}</label>
         <div className="flex flex-wrap gap-2">
           {AUDIENCES.map((a) => (
-            <button
-              key={a}
-              type="button"
-              onClick={() => toggleAudience(a)}
-              className={cx('px-4 py-2 rounded-full text-xs font-bold transition', brief.audiences.includes(a) ? CHIP_ON : CHIP_OFF)}
-            >
-              {a}
-            </button>
+            <Chip key={a} on={brief.audiences.includes(a)} onClick={() => toggleAudience(a)}>
+              {t(`brief.audiences.${a}`)}
+            </Chip>
           ))}
         </div>
       </div>
@@ -95,227 +150,237 @@ function StepBasics() {
   );
 }
 
-/* ---------------- STEP 2: Dynamic service details ---------------- */
-function ChipGroup({ group }) {
-  const { brief, toggleDetail } = useAppStore();
-  const selected = brief.details[group.key] || [];
-  const isGrid = group.layout === 'grid';
-  return (
-    <div>
-      <label className="block text-sm font-bold text-navy mb-2">{group.label}</label>
-      <div className={isGrid ? 'grid grid-cols-3 gap-3' : 'flex flex-wrap gap-2'}>
-        {group.options.map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => toggleDetail(group.key, opt)}
-            className={cx(
-              isGrid ? 'p-3 rounded-xl' : 'px-4 py-2 rounded-full',
-              'text-xs font-bold',
-              selected.includes(opt) ? CHIP_ON : CHIP_OFF
-            )}
-          >
-            {opt}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
+/* ---------- STEP 2: Service details ---------- */
 function StepServiceDetails() {
-  const { brief, patchBrief } = useAppStore();
+  const { brief, patchBrief, toggleDetail } = useAppStore();
+  const { t } = useI18n();
   const kind = detailGroupKey(brief.service);
-  const groups = SERVICE_DETAIL_GROUPS[kind];
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-5">
-        {groups.map((g) => (
-          <ChipGroup key={`${kind}-${g.key}`} group={g} />
-        ))}
-
-        {kind === 'video' && (
-          <>
-            <div>
-              <label className="block text-sm font-bold text-navy mb-2">مصدر اللقطات</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {[
-                  { v: 'ready', l: 'لديّ لقطات مصورة جاهزة' },
-                  { v: 'stock', l: 'لقطات Stock + تعليق صوتي' },
-                ].map((o) => (
-                  <label key={o.v} className="p-3 rounded-xl border border-slate-200 flex items-center gap-2 text-xs font-bold cursor-pointer">
-                    <input
-                      type="radio"
-                      name="footage"
-                      checked={brief.footage === o.v}
-                      onChange={() => patchBrief({ footage: o.v })}
-                      className="accent-teal"
-                    />{' '}
-                    {o.l}
-                  </label>
-                ))}
-              </div>
+    <div className="space-y-7">
+      {DETAIL_GROUPS[kind].map((g) => {
+        const selected = brief.details[g.key] || [];
+        return (
+          <div key={`${kind}-${g.key}`}>
+            <label className="label">{t(`brief.groups.${g.key}.label`)}</label>
+            <div className={g.layout === 'grid' ? 'grid grid-cols-1 gap-3 sm:grid-cols-3' : 'flex flex-wrap gap-2'}>
+              {g.options.map((opt) => (
+                <Chip
+                  key={opt}
+                  shape={g.layout === 'grid' ? 'tile' : 'pill'}
+                  on={selected.includes(opt)}
+                  onClick={() => toggleDetail(g.key, opt)}
+                >
+                  {t(`brief.groups.${g.key}.options.${opt}`)}
+                </Chip>
+              ))}
             </div>
-            <div>
-              <label className="block text-sm font-bold text-navy mb-2">رابط الملفات الخام (Google Drive / WeTransfer)</label>
-              <input
-                type="url"
-                value={brief.rawLink}
-                onChange={(e) => patchBrief({ rawLink: e.target.value })}
-                placeholder="https://drive.google.com/..."
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm"
-              />
-            </div>
-          </>
-        )}
-
-        {kind === 'social' && (
-          <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div>
-              <div className="text-xs font-bold text-navy">هل تحتاج كتابة المحتوى النصي (Copywriting)؟</div>
-              <div className="text-[11px] text-slate-500">سيقوم فريقنا بكتابة النصوص الإعلانية داخل التصاميم</div>
-            </div>
-            <input
-              type="checkbox"
-              checked={brief.copywriting}
-              onChange={(e) => patchBrief({ copywriting: e.target.checked })}
-              className="w-5 h-5 accent-teal"
-            />
           </div>
-        )}
+        );
+      })}
 
-        {kind === 'logo' && (
+      {kind === 'video' && (
+        <>
           <div>
-            <label className="block text-sm font-bold text-navy mb-2">الألوان المفضلة أو المرفوضة</label>
+            <label className="label">{t('brief.footageLabel')}</label>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {['ready', 'stock'].map((v) => (
+                <OptionCard key={v} selected={brief.footage === v} onSelect={() => patchBrief({ footage: v })}>
+                  <span className="text-sm font-bold text-white">{t(`brief.footage.${v}`)}</span>
+                </OptionCard>
+              ))}
+            </div>
+          </div>
+          <div>
+            <label className="label">{t('brief.rawLinkLabel')}</label>
             <input
-              type="text"
-              value={brief.colorsNote}
-              onChange={(e) => patchBrief({ colorsNote: e.target.value })}
-              placeholder="مثال: نفضل الكحلي والذهبي، ونرفض الأحمر"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm"
+              type="url"
+              dir="ltr"
+              value={brief.rawLink}
+              onChange={(e) => patchBrief({ rawLink: e.target.value })}
+              placeholder="https://drive.google.com/..."
+              className="input"
             />
           </div>
-        )}
-      </div>
+        </>
+      )}
+
+      {kind === 'social' && (
+        <OptionCard type="checkbox" selected={brief.copywriting} onSelect={(e) => patchBrief({ copywriting: e.target.checked })}>
+          <div>
+            <div className="text-sm font-bold text-white">{t('brief.copyTitle')}</div>
+            <div className="mt-0.5 text-xs text-mist">{t('brief.copySub')}</div>
+          </div>
+        </OptionCard>
+      )}
+
+      {kind === 'logo' && (
+        <div>
+          <label className="label">{t('brief.colorsLabel')}</label>
+          <input
+            type="text"
+            value={brief.colorsNote}
+            onChange={(e) => patchBrief({ colorsNote: e.target.value })}
+            placeholder={t('brief.colorsPlaceholder')}
+            className="input"
+          />
+        </div>
+      )}
     </div>
   );
 }
 
-/* ---------------- STEP 3: Mood & voice note ---------------- */
+/* ---------- STEP 3: Mood & voice ---------- */
 function VoiceRecorder() {
   const { brief, toggleVoiceRecording, deleteSavedVoice, showToast } = useAppStore();
+  const { t } = useI18n();
   const { status, seconds } = brief.voice;
   const recording = status === 'recording';
 
   return (
-    <div className="bg-teal-soft/60 border border-teal/30 rounded-2xl p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="relative overflow-hidden rounded-3xl border border-neon/20 bg-gradient-to-br from-neon/[0.07] to-electric/[0.07] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="text-sm font-bold text-navy flex items-center gap-2">
-            <i className="fa-solid fa-microphone text-teal"></i>
-            <span>اشرح فكرتك برسالة صوتية (أسرع من الكتابة!)</span>
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <i className="fa-solid fa-microphone text-neon"></i>
+            {t('brief.voice.title')}
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">اضغط للتسجيل وتحدث بحرية عن تفاصيل طلبك</p>
+          <p className="mt-1 text-xs text-mist">{t('brief.voice.sub')}</p>
         </div>
-        <button
+        <motion.button
           type="button"
           onClick={toggleVoiceRecording}
-          className={cx(
-            recording ? 'bg-red-600' : 'bg-navy',
-            'hover:bg-navy-light text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition'
-          )}
+          whileTap={{ scale: 0.94 }}
+          className={cx('btn relative px-5 py-3 text-xs', recording ? 'bg-rose-500 text-white' : 'bg-neon text-night shadow-neon-sm')}
         >
-          {recording ? (
-            <>
-              <i className="fa-solid fa-stop"></i> <span>إيقاف وحفظ</span>
-            </>
-          ) : (
-            <>
-              <i className="fa-solid fa-microphone"></i> <span>{status === 'idle' ? 'ابدأ التسجيل' : 'إعادة التسجيل'}</span>
-            </>
-          )}
-        </button>
+          {recording && <span className="absolute inset-0 animate-ping rounded-2xl bg-rose-500/40"></span>}
+          <i className={`fa-solid ${recording ? 'fa-stop' : 'fa-microphone'} relative`}></i>
+          <span className="relative">
+            {recording ? t('brief.voice.stop') : status === 'idle' ? t('brief.voice.start') : t('brief.voice.retry')}
+          </span>
+        </motion.button>
       </div>
 
-      {/* Live Recording Indicator */}
-      {recording && (
-        <div className="mt-4 bg-white rounded-xl p-3 flex items-center justify-between border border-red-200">
-          <div className="flex items-center gap-3">
-            <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
-            <span className="text-xs font-bold text-red-600">جاري التسجيل...</span>
-            <div className="flex items-center gap-1 h-6">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <span key={i} className="wave-bar w-1 bg-teal rounded-full"></span>
-              ))}
+      <AnimatePresence mode="wait">
+        {recording && (
+          <motion.div
+            key="rec"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-rose-400/30 bg-night/60 p-3">
+              <div className="flex items-center gap-3">
+                <span className="h-3 w-3 animate-pulse rounded-full bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,.8)]"></span>
+                <span className="text-xs font-bold text-rose-300">{t('brief.voice.recording')}</span>
+                <div className="flex h-6 items-center gap-1">
+                  {Array.from({ length: 7 }).map((_, i) => (
+                    <span key={i} className="wave-bar w-1 rounded-full bg-neon shadow-neon-sm"></span>
+                  ))}
+                </div>
+              </div>
+              <span className="font-mono text-sm font-bold text-white" dir="ltr">
+                {mmss(seconds)}
+              </span>
             </div>
-          </div>
-          <span className="font-mono text-sm font-bold text-navy">{mmss(seconds)}</span>
-        </div>
-      )}
+          </motion.div>
+        )}
 
-      {/* Saved Voice Note Pill */}
-      {status === 'saved' && (
-        <div className="mt-4 bg-white rounded-xl p-3 flex items-center justify-between border border-teal/40">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => showToast('جاري تشغيل الرسالة الصوتية المسجلة...', 'info')}
-              className="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center text-xs hover:bg-teal-light"
-            >
-              <i className="fa-solid fa-play"></i>
-            </button>
-            <div>
-              <div className="text-xs font-bold text-navy">رسالة صوتية مرفقة بالطلب</div>
-              <div className="text-[11px] text-slate-500">المدة: {mmss(seconds)}</div>
+        {status === 'saved' && (
+          <motion.div
+            key="saved"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-neon/30 bg-night/60 p-3">
+              <div className="flex items-center gap-3">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => showToast(t('brief.voice.playing'), 'info')}
+                  className="grid h-9 w-9 place-items-center rounded-full bg-neon text-xs text-night shadow-neon-sm"
+                >
+                  <i className="fa-solid fa-play"></i>
+                </motion.button>
+                <div>
+                  <div className="text-xs font-bold text-white">{t('brief.voice.attached')}</div>
+                  <div className="text-[11px] text-mist">{t('brief.voice.duration', { time: mmss(seconds) })}</div>
+                </div>
+              </div>
+              <button type="button" onClick={deleteSavedVoice} className="rounded-lg px-2 py-1 text-xs font-bold text-rose-400 hover:bg-rose-500/10">
+                <i className="fa-solid fa-trash me-1"></i> {t('common.delete')}
+              </button>
             </div>
-          </div>
-          <button type="button" onClick={deleteSavedVoice} className="text-red-500 hover:text-red-700 text-xs font-bold px-2 py-1">
-            <i className="fa-solid fa-trash"></i> حذف
-          </button>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
 function StepMood() {
   const { brief, patchBrief, toggleMood } = useAppStore();
+  const { t } = useI18n();
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <label className="block text-sm font-bold text-navy mb-1">اختر الستايل البصري الأقرب لذوقك (حتى خيارين)</label>
-        <p className="text-xs text-slate-500 mb-3">يساعد هذا المصمم على فهم ذوقك بدقة من أول مسودة</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {MOODS.map((m) => {
-            const selected = brief.moods.includes(m.en);
+        <label className="label mb-1">{t('brief.moodLabel')}</label>
+        <p className="mb-4 text-xs text-mist">{t('brief.moodSub')}</p>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {MOODS.map((md, i) => {
+            const selected = brief.moods.includes(md.id);
             return (
-              <div
-                key={m.en}
-                onClick={() => toggleMood(m.en)}
+              <motion.button
+                type="button"
+                key={md.id}
+                onClick={() => toggleMood(md.id)}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.96 }}
                 className={cx(
-                  'mood-card p-3 rounded-2xl border-2 cursor-pointer hover:border-teal transition',
-                  selected ? 'border-teal bg-teal-soft/50' : 'border-slate-200'
+                  'group relative rounded-2xl border-2 p-2.5 text-start transition-colors duration-300',
+                  selected ? 'border-neon bg-neon/[0.06] shadow-neon-sm' : 'border-white/10 hover:border-white/25'
                 )}
               >
-                <div className={`h-16 rounded-xl bg-gradient-to-tr ${m.gradient} mb-2 flex items-center justify-center text-white text-xs font-bold`}>
-                  {m.en}
+                <div
+                  className={`mb-2 grid h-20 place-items-center overflow-hidden rounded-xl bg-gradient-to-tr ${md.gradient} text-xs font-bold text-white`}
+                >
+                  <span className="transition-transform duration-500 group-hover:scale-125">{md.tile}</span>
                 </div>
-                <div className="text-xs font-bold text-navy text-center">{m.ar}</div>
-              </div>
+                <div className="text-center text-xs font-bold text-white">{t(`brief.moods.${md.id}`)}</div>
+                <AnimatePresence>
+                  {selected && (
+                    <motion.span
+                      initial={{ scale: 0, rotate: -90 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      exit={{ scale: 0 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                      className="absolute -top-2 -end-2 grid h-7 w-7 place-items-center rounded-full bg-neon text-xs text-night shadow-neon"
+                    >
+                      <i className="fa-solid fa-check"></i>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
             );
           })}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">روابط أمثلة أو منافسين يعجبك مستواهم (اختياري)</label>
+        <label className="label">{t('brief.refLabel')}</label>
         <input
           type="url"
+          dir="ltr"
           value={brief.refLink}
           onChange={(e) => patchBrief({ refLink: e.target.value })}
           placeholder="https://instagram.com/example"
-          className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-teal outline-none text-sm"
+          className="input"
         />
       </div>
 
@@ -324,213 +389,262 @@ function StepMood() {
   );
 }
 
-/* ---------------- STEP 4: Checkout & escrow ---------------- */
+/* ---------- STEP 4: Checkout ---------- */
+function SummaryRow({ label, value }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: 'auto' }}
+      exit={{ opacity: 0, height: 0 }}
+      className="flex justify-between overflow-hidden text-xs text-mist"
+    >
+      <span>{label}</span>
+      <span className="font-bold text-white">{value}</span>
+    </motion.div>
+  );
+}
+
 function StepCheckout() {
   const { brief, patchBrief, checkout } = useAppStore();
-  const deliveryOptions = [
-    { v: 'normal', l: 'تسليم عادي (3–5 أيام)', price: 'مشمول', priceClass: 'text-teal' },
-    { v: 'express', l: 'مستعجل (24–48 ساعة)', price: `+${fmt(EXPRESS_FEE)} ج.م`, priceClass: 'text-navy' },
-  ];
+  const { t, money, lang } = useI18n();
+  const currency = t('common.currency');
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className="space-y-7">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-bold text-navy mb-2">سرعة التسليم</label>
-          <div className="space-y-2">
-            {deliveryOptions.map((o) => (
-              <label
-                key={o.v}
-                className={cx(
-                  'flex items-center justify-between p-3 rounded-xl cursor-pointer',
-                  brief.delivery === o.v ? 'border-2 border-teal bg-teal-soft/50' : 'border border-slate-200 hover:border-teal'
-                )}
-              >
-                <div className="flex items-center gap-2">
-                  <input
-                    type="radio"
-                    name="delivery"
-                    value={o.v}
-                    checked={brief.delivery === o.v}
-                    onChange={() => patchBrief({ delivery: o.v })}
-                    className="accent-teal"
-                  />
-                  <span className="text-xs font-bold text-navy">{o.l}</span>
+          <label className="label">{t('brief.deliveryLabel')}</label>
+          <div className="space-y-2.5">
+            {['normal', 'express'].map((v) => (
+              <OptionCard key={v} selected={brief.delivery === v} onSelect={() => patchBrief({ delivery: v })}>
+                <div className="flex flex-1 items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white">{t(`brief.delivery.${v}`)}</span>
+                  <span className={cx('text-xs font-bold', v === 'normal' ? 'text-neon' : 'text-white')}>
+                    {v === 'normal' ? t('brief.included') : `+${money(EXPRESS_FEE)}`}
+                  </span>
                 </div>
-                <span className={`text-xs font-bold ${o.priceClass}`}>{o.price}</span>
-              </label>
+              </OptionCard>
             ))}
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-navy mb-2">إضافات اختيارية (Add-ons)</label>
-          <label
-            className={cx(
-              'flex items-start justify-between p-3.5 rounded-xl cursor-pointer',
-              brief.sourceFiles ? 'border-2 border-teal bg-teal-soft/50' : 'border border-slate-200 hover:border-teal'
-            )}
-          >
-            <div className="flex items-start gap-2.5">
-              <input
-                type="checkbox"
-                checked={brief.sourceFiles}
-                onChange={(e) => patchBrief({ sourceFiles: e.target.checked })}
-                className="mt-0.5 accent-teal w-4 h-4"
-              />
-              <div>
-                <div className="text-xs font-bold text-navy">الملفات المفتوحة (Source Files)</div>
-                <div className="text-[11px] text-slate-500">ملفات PSD / AI / Premiere قابلة للتعديل</div>
+          <label className="label">{t('brief.addonsLabel')}</label>
+          <OptionCard type="checkbox" selected={brief.sourceFiles} onSelect={(e) => patchBrief({ sourceFiles: e.target.checked })}>
+            <div className="flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-white">{t('brief.sourceFiles')}</span>
+                <span className="whitespace-nowrap text-xs font-bold text-white">+{money(SOURCE_FILES_FEE)}</span>
               </div>
+              <div className="mt-0.5 text-[11px] text-mist">{t('brief.sourceFilesSub')}</div>
             </div>
-            <span className="text-xs font-bold text-navy whitespace-nowrap">+{fmt(SOURCE_FILES_FEE)} ج.م</span>
-          </label>
+          </OptionCard>
         </div>
       </div>
 
-      {/* Payment Methods */}
       <div>
-        <label className="block text-sm font-bold text-navy mb-2">طريقة الدفع الآمن</label>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {PAYMENT_METHODS.map((p) => {
-            const selected = brief.payment === p.value;
-            return (
-              <label
-                key={p.value}
-                className={cx(
-                  'p-3 rounded-xl cursor-pointer flex items-center gap-2.5',
-                  selected ? 'border-2 border-teal bg-teal-soft/40' : 'border border-slate-200 hover:border-teal'
-                )}
-              >
-                <input
-                  type="radio"
-                  name="payment"
-                  value={p.value}
-                  checked={selected}
-                  onChange={() => patchBrief({ payment: p.value })}
-                  className="accent-teal"
-                />
+        <label className="label">{t('brief.paymentLabel')}</label>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {PAYMENT_METHODS.map((p) => (
+            <OptionCard key={p.id} selected={brief.payment === p.id} onSelect={() => patchBrief({ payment: p.id })}>
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-neon">
+                  <i className={`fa-solid ${p.icon}`}></i>
+                </span>
                 <div>
-                  <div className="text-xs font-bold text-navy">{p.title}</div>
-                  <div className={`text-[10px] ${p.highlight ? 'text-teal font-semibold' : 'text-slate-500'}`}>{p.sub}</div>
+                  <div className="text-xs font-bold text-white">{t(`brief.payments.${p.id}.title`)}</div>
+                  <div className={cx('text-[10px]', p.highlight ? 'font-semibold text-neon' : 'text-mist')}>
+                    {t(`brief.payments.${p.id}.sub`)}
+                  </div>
                 </div>
-              </label>
-            );
-          })}
+              </div>
+            </OptionCard>
+          ))}
         </div>
       </div>
 
-      {/* Order Summary Box */}
-      <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-sm">
-        <div className="flex justify-between text-slate-600 text-xs">
-          <span>{brief.packageName || 'الخدمة المختارة'}</span>
-          <span className="font-bold">{egp(brief.basePrice)}</span>
+      {/* Order summary */}
+      <div className="space-y-2.5 rounded-3xl border border-white/10 bg-night/50 p-5">
+        <div className="flex justify-between text-xs text-mist">
+          <span>{brief.packageId ? t(`packages.${brief.packageId}.name`) : t('brief.selectedService')}</span>
+          <span className="font-bold text-white">{money(brief.basePrice)}</span>
         </div>
-        {checkout.isExpress && (
-          <div className="flex justify-between text-slate-600 text-xs">
-            <span>رسوم التسليم المستعجل (24–48 ساعة)</span>
-            <span className="font-bold">{egp(EXPRESS_FEE)}</span>
-          </div>
-        )}
-        {checkout.hasSource && (
-          <div className="flex justify-between text-slate-600 text-xs">
-            <span>الملفات المفتوحة (Source Files)</span>
-            <span className="font-bold">{egp(SOURCE_FILES_FEE)}</span>
-          </div>
-        )}
-        <div className="border-t border-slate-200 pt-2 flex justify-between text-navy font-extrabold text-base">
-          <span>الإجمالي المطلوب</span>
-          <span className="text-teal">{egp(checkout.total)}</span>
+        <AnimatePresence initial={false}>
+          {checkout.isExpress && <SummaryRow key="exp" label={t('brief.expressFee')} value={money(EXPRESS_FEE)} />}
+          {checkout.hasSource && <SummaryRow key="src" label={t('brief.sourceFiles')} value={money(SOURCE_FILES_FEE)} />}
+        </AnimatePresence>
+        <div className="flex items-center justify-between border-t border-white/10 pt-3">
+          <span className="font-bold text-white">{t('brief.total')}</span>
+          <span className="text-2xl font-bold text-neon text-glow">
+            {lang === 'en' && `${currency} `}
+            <CountUp value={checkout.total} duration={0.6} format={fmt} />
+            {lang === 'ar' && ` ${currency}`}
+          </span>
         </div>
       </div>
 
-      {/* Escrow Guarantee Banner */}
-      <div className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 p-3.5 rounded-xl text-xs">
-        <i className="fa-solid fa-lock text-lg text-emerald-600"></i>
+      <div className="flex items-start gap-3 rounded-2xl border border-neon/25 bg-neon/[0.06] p-4 text-xs leading-relaxed text-white/90">
+        <i className="fa-solid fa-shield-halved mt-0.5 text-lg text-neon"></i>
         <span>
-          <strong>ضمان فريم (Escrow):</strong> مبلغك محفوظ بأمان لدينا ولا يُحوّل للمصمم إلا بعد مراجعتك للتصميم وضغطك على زر
-          «اعتماد التصميم».
+          <strong className="text-neon">{t('brief.escrowTitle')}</strong> {t('brief.escrowText')}
         </span>
       </div>
     </div>
   );
 }
 
-/* ---------------- WIZARD ---------------- */
+/* ---------- Stepper ---------- */
+function Stepper({ step }) {
+  const { m } = useI18n();
+  return (
+    <div className="relative grid grid-cols-4">
+      <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-white/10"></div>
+      <motion.div
+        className="absolute inset-x-[12.5%] top-5 h-1 origin-right rounded-full bg-gradient-to-l from-neon to-electric shadow-neon-sm ltr:origin-left ltr:bg-gradient-to-r"
+        animate={{ scaleX: (step - 1) / 3 }}
+        transition={{ duration: 0.6, ease: EASE }}
+      />
+      {m.brief.stepShort.map((label, i) => {
+        const n = i + 1;
+        const done = n < step;
+        const current = n === step;
+        return (
+          <div key={label} className="relative flex flex-col items-center gap-2">
+            <motion.div
+              animate={{ scale: current ? 1.12 : 1 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+              className={cx(
+                'grid h-11 w-11 place-items-center rounded-2xl text-sm font-bold transition-colors duration-300',
+                done && 'bg-neon text-night',
+                current && 'bg-neon text-night shadow-neon ring-4 ring-neon/20',
+                !done && !current && 'border border-white/15 bg-night-3 text-mist'
+              )}
+            >
+              {done ? <i className="fa-solid fa-check"></i> : n}
+            </motion.div>
+            <span className={cx('hidden text-[11px] font-semibold sm:block', current ? 'text-white' : 'text-mist')}>{label}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const STEPS = [StepBasics, StepServiceDetails, StepMood, StepCheckout];
 
 export default function SmartBrief() {
   const navigate = useNavigate();
   const { brief, changeBriefStep, submitBriefOrder } = useAppStore();
-  const { step } = brief;
+  const { t, path, money, isRTL } = useI18n();
+  const { step, direction } = brief;
   const StepComponent = STEPS[step - 1];
+
+  // Forward slides in from the reading direction's "end" side.
+  const offset = (d) => d * 48 * (isRTL ? -1 : 1);
+  const slide = {
+    enter: (d) => ({ x: offset(d), opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (d) => ({ x: -offset(d), opacity: 0 }),
+  };
 
   const submit = () => {
     submitBriefOrder();
-    navigate('/project');
+    navigate(path('/project'));
   };
 
   return (
-    <section className="max-w-3xl mx-auto">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        {/* Wizard Header & Progress */}
-        <div className="bg-navy text-white p-6">
-          <div className="flex items-center justify-between mb-4">
+    <Page className="mx-auto max-w-3xl">
+      <div className="card overflow-hidden">
+        {/* Header */}
+        <div className="relative overflow-hidden border-b border-white/10 bg-night-3/60 p-6 sm:p-8">
+          <div className="absolute -top-20 -end-20 h-56 w-56 animate-blob rounded-full bg-neon/15 blur-3xl"></div>
+          <div className="relative mb-7 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold">معالج طلب الخدمة الذكي (Smart Brief)</h2>
-              <p className="text-xs text-slate-300 mt-1">{BRIEF_STEP_TITLES[step - 1]}</p>
-            </div>
-            {brief.showPackageBadge && (
-              <span className="bg-teal text-white text-xs font-bold px-3 py-1 rounded-full">
-                {brief.packageName} — {egp(brief.basePrice)}
+              <span className="kicker">
+                <i className="fa-solid fa-wand-magic-sparkles"></i> {t('brief.tag')}
               </span>
-            )}
+              <h2 className="mt-3 text-xl font-bold text-white sm:text-2xl">{t('brief.title')}</h2>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={step}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="mt-1 text-xs text-mist"
+                >
+                  {t(`brief.steps.${step - 1}`)}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+            <AnimatePresence>
+              {brief.showPackageBadge && brief.packageId && (
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  className="rounded-full bg-neon px-3 py-1.5 text-xs font-bold text-night shadow-neon-sm"
+                >
+                  {t(`packages.${brief.packageId}.name`)} — {money(brief.basePrice)}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </div>
-          {/* Progress Bar */}
-          <div className="grid grid-cols-4 gap-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className={cx('h-2 rounded-full transition-all', i <= step ? 'bg-teal-light' : 'bg-white/20')}></div>
-            ))}
+          <div className="relative">
+            <Stepper step={step} />
           </div>
         </div>
 
-        <div className="p-6 sm:p-8">
-          <StepComponent />
+        {/* Body */}
+        <div className="overflow-hidden p-6 sm:p-8">
+          <AnimatePresence mode="wait" custom={direction} initial={false}>
+            <motion.div
+              key={step}
+              custom={direction}
+              variants={slide}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <StepComponent />
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Wizard Footer Buttons */}
-          <div className="flex items-center justify-between mt-8 pt-5 border-t border-slate-100">
-            {step > 1 && (
-              <button
-                type="button"
-                onClick={() => changeBriefStep(-1)}
-                className="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 font-bold text-sm hover:bg-slate-50"
-              >
-                <i className="fa-solid fa-arrow-right ml-1"></i> السابق
-              </button>
-            )}
-            <div className="flex-1"></div>
-            {step < 4 ? (
-              <button
-                type="button"
-                onClick={() => changeBriefStep(1)}
-                className="bg-navy hover:bg-navy-light text-white font-bold px-6 py-2.5 rounded-xl text-sm transition flex items-center gap-2"
-              >
-                <span>التالي</span>
-                <i className="fa-solid fa-arrow-left"></i>
+          {/* Footer buttons */}
+          <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
+            {step > 1 ? (
+              <button type="button" onClick={() => changeBriefStep(-1)} className="btn-ghost px-5 py-3 text-sm">
+                <BackArrow className="text-xs" /> {t('common.prev')}
               </button>
             ) : (
-              <button
+              <span />
+            )}
+            {step < 4 ? (
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                onClick={() => changeBriefStep(1)}
+                className="btn-neon group px-6 py-3 text-sm"
+              >
+                {t('common.next')}
+                <ForwardArrow className="text-xs transition-transform duration-300 group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
+              </motion.button>
+            ) : (
+              <motion.button
                 type="button"
                 onClick={submit}
-                className="bg-teal hover:bg-teal-light text-white font-bold px-6 py-3 rounded-xl text-sm shadow-lg transition flex items-center gap-2"
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                whileHover={{ scale: 1.03 }}
+                className="btn-neon px-6 py-3.5 text-sm shadow-neon"
               >
-                <i className="fa-solid fa-check-circle"></i>
-                <span>تأكيد الطلب وفتح غرفة المشروع</span>
-              </button>
+                <i className="fa-solid fa-circle-check"></i>
+                {t('brief.submit')}
+              </motion.button>
             )}
           </div>
         </div>
       </div>
-    </section>
+    </Page>
   );
 }

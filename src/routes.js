@@ -1,14 +1,14 @@
-// Single source of truth for URLs. Each mode has its own set of tabs.
+// Routes without the language prefix; I18nProvider's path() adds /ar or /en.
 export const CLIENT_TABS = [
-  { view: 'home', path: '/', icon: 'fa-house', label: 'الرئيسية والباقات' },
-  { view: 'brief', path: '/brief', icon: 'fa-wand-magic-sparkles', label: 'اطلب خدمة (Smart Brief)' },
-  { view: 'project', path: '/project', icon: 'fa-comments', label: 'غرفة المشروع', badge: 'نشط' },
+  { route: '/', icon: 'fa-house', label: 'nav.home' },
+  { route: '/brief', icon: 'fa-wand-magic-sparkles', label: 'nav.brief' },
+  { route: '/project', icon: 'fa-comments', label: 'nav.project', badge: 'nav.active' },
 ];
 
 export const DESIGNER_TABS = [
-  { view: 'jobs', path: '/designer', icon: 'fa-layer-group', label: 'لوحة الطلبات المتاحة' },
-  { view: 'wallet', path: '/designer/wallet', icon: 'fa-wallet', label: 'المحفظة والأرباح' },
-  { view: 'onboarding', path: '/designer/join', icon: 'fa-user-check', label: 'انضم كمقدم خدمة' },
+  { route: '/designer', icon: 'fa-layer-group', label: 'nav.jobs' },
+  { route: '/designer/wallet', icon: 'fa-wallet', label: 'nav.wallet' },
+  { route: '/designer/join', icon: 'fa-user-check', label: 'nav.join' },
 ];
 
-export const modeFromPath = (pathname) => (pathname.startsWith('/designer') ? 'designer' : 'client');
+export const modeFromRoute = (route) => (route.startsWith('/designer') ? 'designer' : 'client');

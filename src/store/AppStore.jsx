@@ -4,27 +4,33 @@ import {
   DEFAULT_PRICES,
   EXPRESS_FEE,
   INITIAL_JOBS,
-  INITIAL_MESSAGES,
   INITIAL_TRANSACTIONS,
   MAX_REVISIONS,
   SOURCE_FILES_FEE,
   defaultDetailsFor,
 } from '../data/content';
-import { egp, fmt } from '../lib/format';
+import { useI18n } from '../i18n/I18nProvider';
+
+/*
+ * App state stores ids and translation keys, never display text,
+ * so switching language re-renders everything in the new language.
+ */
 
 const AppStoreContext = createContext(null);
 
 let uid = 0;
 const nextId = (prefix) => `${prefix}-${Date.now()}-${++uid}`;
+const toggleInList = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 const initialBrief = () => ({
   step: 1,
+  direction: 1, // 1 = forward, -1 = back (drives the slide animation)
   service: 'reels',
   basePrice: 4500,
-  packageName: 'باقة ريلز (بداية)',
+  packageId: 'starterReels',
   showPackageBadge: false,
-  brandName: 'براند نورا للملابس',
-  industry: 'ملابس وأزياء',
+  brandName: null, // null = show the localized default brand
+  industry: 'fashion',
   audiences: [...DEFAULT_AUDIENCES],
   details: defaultDetailsFor('reels'),
   footage: 'ready',
@@ -33,96 +39,97 @@ const initialBrief = () => ({
   colorsNote: '',
   moods: [],
   refLink: '',
-  voice: { status: 'idle', seconds: 0 }, // idle | recording | saved
+  voice: { status: 'idle', seconds: 0 }, // idle | recording | saved | deleted
   delivery: 'normal',
   sourceFiles: false,
   payment: 'instapay',
 });
 
+const INITIAL_MESSAGES = [
+  { id: 'm0', sender: 'notice', key: 'project.openedNotice' },
+  { id: 'm1', sender: 'designer', key: 'project.designerGreeting' },
+];
+
 export function AppStoreProvider({ children }) {
+  const { t, money } = useI18n();
+
   // ==================== TOASTS ====================
   const [toasts, setToasts] = useState([]);
-  const showToast = useCallback((message, type = 'info') => {
-    const id = nextId('toast');
-    setToasts((t) => [...t, { id, message, type, leaving: false }]);
-    setTimeout(() => {
-      setToasts((t) => t.map((x) => (x.id === id ? { ...x, leaving: true } : x)));
-      setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 300);
-    }, 3200);
-  }, []);
+  const dismissToast = useCallback((id) => setToasts((ts) => ts.filter((x) => x.id !== id)), []);
+  const showToast = useCallback(
+    (message, type = 'info') => {
+      const id = nextId('toast');
+      setToasts((ts) => [...ts.slice(-3), { id, message, type }]);
+      setTimeout(() => dismissToast(id), 3400);
+    },
+    [dismissToast]
+  );
 
   // ==================== SMART BRIEF ====================
   const [brief, setBrief] = useState(initialBrief);
-  const patchBrief = useCallback((patch) => setBrief((b) => ({ ...b, ...(typeof patch === 'function' ? patch(b) : patch) })), []);
-
-  const setBriefService = useCallback(
-    (service) => patchBrief({ service, details: defaultDetailsFor(service) }),
-    [patchBrief]
+  const patchBrief = useCallback(
+    (patch) => setBrief((b) => ({ ...b, ...(typeof patch === 'function' ? patch(b) : patch) })),
+    []
   );
+
+  const setBriefService = useCallback((service) => patchBrief({ service, details: defaultDetailsFor(service) }), [patchBrief]);
 
   const startBriefWithService = useCallback(
     (service) =>
       patchBrief({
-        packageName: '',
+        packageId: null,
         basePrice: DEFAULT_PRICES[service] || 4500,
         showPackageBadge: false,
         service,
         details: defaultDetailsFor(service),
         step: 1,
+        direction: 1,
       }),
     [patchBrief]
   );
 
   const selectPackage = useCallback(
-    (name, price, service) =>
+    (pkg) =>
       patchBrief({
-        packageName: name,
-        basePrice: price,
+        packageId: pkg.id,
+        basePrice: pkg.price,
         showPackageBadge: true,
-        service,
-        details: defaultDetailsFor(service),
+        service: pkg.service,
+        details: defaultDetailsFor(pkg.service),
         step: 1,
+        direction: 1,
       }),
     [patchBrief]
   );
 
   const changeBriefStep = useCallback(
-    (delta) => patchBrief((b) => ({ step: Math.min(4, Math.max(1, b.step + delta)) })),
+    (delta) => patchBrief((b) => ({ step: Math.min(4, Math.max(1, b.step + delta)), direction: delta })),
     [patchBrief]
   );
-
-  const toggleInList = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
   const toggleAudience = useCallback((a) => patchBrief((b) => ({ audiences: toggleInList(b.audiences, a) })), [patchBrief]);
 
   const toggleDetail = useCallback(
-    (groupKey, option) =>
-      patchBrief((b) => ({ details: { ...b.details, [groupKey]: toggleInList(b.details[groupKey] || [], option) } })),
+    (groupKey, option) => patchBrief((b) => ({ details: { ...b.details, [groupKey]: toggleInList(b.details[groupKey] || [], option) } })),
     [patchBrief]
   );
 
   const toggleMood = useCallback(
     (mood) => {
-      setBrief((b) => {
-        if (b.moods.includes(mood)) return { ...b, moods: b.moods.filter((m) => m !== mood) };
-        if (b.moods.length >= 2) {
-          queueMicrotask(() => showToast('يمكنك اختيار ستايلين بحد أقصى', 'info'));
-          return b;
-        }
-        return { ...b, moods: [...b.moods, mood] };
-      });
+      if (!brief.moods.includes(mood) && brief.moods.length >= 2) {
+        showToast(t('brief.maxMoods'), 'info');
+        return;
+      }
+      patchBrief((b) => ({ moods: toggleInList(b.moods, mood) }));
     },
-    [showToast]
+    [brief.moods, patchBrief, showToast, t]
   );
 
-  // Voice recorder (simulated). The ticking interval lives in the provider so
-  // it keeps running even if the user navigates away mid-recording.
+  // Voice recorder (simulated). The interval lives here so it keeps ticking
+  // even if the user navigates away mid-recording.
   useEffect(() => {
     if (brief.voice.status !== 'recording') return undefined;
-    const id = setInterval(
-      () => setBrief((b) => ({ ...b, voice: { ...b.voice, seconds: b.voice.seconds + 1 } })),
-      1000
-    );
+    const id = setInterval(() => setBrief((b) => ({ ...b, voice: { ...b.voice, seconds: b.voice.seconds + 1 } })), 1000);
     return () => clearInterval(id);
   }, [brief.voice.status]);
 
@@ -131,14 +138,14 @@ export function AppStoreProvider({ children }) {
       patchBrief({ voice: { status: 'recording', seconds: 0 } });
     } else {
       patchBrief((b) => ({ voice: { ...b.voice, status: 'saved' } }));
-      showToast('تم حفظ الرسالة الصوتية وإرفاقها بالطلب', 'success');
+      showToast(t('brief.voice.saved'), 'success');
     }
-  }, [brief.voice.status, patchBrief, showToast]);
+  }, [brief.voice.status, patchBrief, showToast, t]);
 
   const deleteSavedVoice = useCallback(() => {
     patchBrief((b) => ({ voice: { ...b.voice, status: 'deleted' } }));
-    showToast('تم حذف الرسالة الصوتية', 'info');
-  }, [patchBrief, showToast]);
+    showToast(t('brief.voice.deleted'), 'info');
+  }, [patchBrief, showToast, t]);
 
   const checkout = useMemo(() => {
     const isExpress = brief.delivery === 'express';
@@ -148,49 +155,84 @@ export function AppStoreProvider({ children }) {
 
   // ==================== PROJECT ROOM ====================
   const [project, setProject] = useState({
-    title: 'باقة ريلز (بداية) — براند نورا للملابس',
+    packageId: 'starterReels',
+    brand: null,
+    brandKey: 'brief.defaultBrand',
     revisionsLeft: MAX_REVISIONS,
     approved: false,
     messages: INITIAL_MESSAGES,
+    typing: false,
     ratingOpen: false,
     rating: 0,
+    celebrate: 0,
   });
 
   const submitBriefOrder = useCallback(() => {
-    const brand = brief.brandName.trim() || 'مشروعك الجديد';
-    setProject((p) => ({ ...p, title: `${brief.packageName || 'طلب خدمة مخصص'} — ${brand}` }));
-    showToast('تم تأكيد الطلب وحجز المبلغ بنظام Escrow! جاري فتح غرفة المشروع...', 'success');
-  }, [brief.brandName, brief.packageName, showToast]);
+    const typed = brief.brandName === null ? null : brief.brandName.trim();
+    setProject((p) => ({
+      ...p,
+      packageId: brief.packageId,
+      brand: typed || null,
+      brandKey: brief.brandName === null ? 'brief.defaultBrand' : 'brief.newProject',
+    }));
+    showToast(t('brief.submitted'), 'success');
+  }, [brief.brandName, brief.packageId, showToast, t]);
 
   const appendChatMessage = useCallback((msg) => {
     setProject((p) => ({ ...p, messages: [...p.messages, { id: nextId('msg'), ...msg }] }));
   }, []);
 
+  // Simulated reply: designer starts "typing", then answers.
+  const replyTimers = useRef([]);
+  useEffect(() => () => replyTimers.current.forEach(clearTimeout), []);
+  const simulateReply = useCallback(() => {
+    replyTimers.current.forEach(clearTimeout);
+    replyTimers.current = [
+      setTimeout(() => setProject((p) => ({ ...p, typing: true })), 700),
+      setTimeout(() => {
+        setProject((p) => ({
+          ...p,
+          typing: false,
+          messages: [...p.messages, { id: nextId('msg'), sender: 'designer', key: 'project.autoReply' }],
+        }));
+      }, 2600),
+    ];
+  }, []);
+
+  const sendChatMessage = useCallback(
+    (msg) => {
+      appendChatMessage({ sender: 'client', ...msg });
+      simulateReply();
+    },
+    [appendChatMessage, simulateReply]
+  );
+
   const submitRevisionRequest = useCallback(
     (note) => {
       const left = Math.max(0, project.revisionsLeft - 1);
       setProject((p) => ({ ...p, revisionsLeft: left }));
-      appendChatMessage({ sender: 'client', label: 'طلب تعديل رسمي:', text: note });
-      showToast(`تم إرسال طلب التعديل. التعديلات المتبقية: ${left}`, 'success');
+      appendChatMessage({ sender: 'client', labelKey: 'project.revisionPrefix', text: note });
+      simulateReply();
+      showToast(t('project.revisionSent', { left }), 'success');
     },
-    [project.revisionsLeft, appendChatMessage, showToast]
+    [project.revisionsLeft, appendChatMessage, simulateReply, showToast, t]
   );
 
   const ratingTimer = useRef(null);
   const approveDraft = useCallback(() => {
     if (project.approved) return;
-    setProject((p) => ({ ...p, approved: true }));
-    appendChatMessage({ sender: 'system', text: 'تم اعتماد التصميم وتحميل النسخة النهائية بنجاح. شكراً لاستخدامك منصة فريم!' });
+    setProject((p) => ({ ...p, approved: true, celebrate: p.celebrate + 1 }));
+    appendChatMessage({ sender: 'system', key: 'project.approvedMsg' });
     clearTimeout(ratingTimer.current);
-    ratingTimer.current = setTimeout(() => setProject((p) => ({ ...p, ratingOpen: true })), 450);
+    ratingTimer.current = setTimeout(() => setProject((p) => ({ ...p, ratingOpen: true })), 1100);
   }, [project.approved, appendChatMessage]);
 
   const setRating = useCallback((rating) => setProject((p) => ({ ...p, rating })), []);
 
   const closeRatingModal = useCallback(() => {
     setProject((p) => ({ ...p, ratingOpen: false }));
-    showToast('شكراً لتقييمك! نتطلع للعمل معك في مشاريعك القادمة', 'success');
-  }, [showToast]);
+    showToast(t('project.ratingThanks'), 'success');
+  }, [showToast, t]);
 
   // ==================== DESIGNER ====================
   const [designer, setDesigner] = useState({
@@ -214,17 +256,17 @@ export function AppStoreProvider({ children }) {
         accepted: [...d.accepted, job],
         escrow: d.escrow + job.payout,
       }));
-      showToast(`تم قبول الطلب #${job.id} ونقله إلى مشاريعك الحالية!`, 'success');
+      showToast(t('designer.accepted', { id: job.id }), 'success');
     },
-    [designer.jobs, showToast]
+    [designer.jobs, showToast, t]
   );
 
   const setWithdrawOpen = useCallback((open) => setDesigner((d) => ({ ...d, withdrawOpen: open })), []);
 
   const confirmWithdrawal = useCallback(
     (amount, method) => {
-      if (!amount || amount > designer.available) {
-        showToast('المبلغ المطلوب أكبر من الرصيد المتاح للسحب', 'info');
+      if (!amount || amount <= 0 || amount > designer.available) {
+        showToast(t('designer.insufficient'), 'info');
         return false;
       }
       setDesigner((d) => ({
@@ -232,34 +274,27 @@ export function AppStoreProvider({ children }) {
         available: d.available - amount,
         withdrawOpen: false,
         transactions: [
-          {
-            id: nextId('tx'),
-            label: `طلب سحب أرباح عبر ${method}`,
-            date: 'اليوم',
-            amount: `-${egp(amount)}`,
-            amountClass: 'text-slate-700',
-            status: 'قيد التحويل',
-            statusClass: 'bg-amber-100 text-amber-700',
-          },
+          { id: nextId('tx'), kind: 'withdrawalRequest', method, date: null, amount: -amount, status: 'pending' },
           ...d.transactions,
         ],
       }));
-      showToast(`تم إرسال طلب سحب ${fmt(amount)} ج.م بنجاح!`, 'success');
+      showToast(t('designer.withdrawSent', { amount: money(amount) }), 'success');
       return true;
     },
-    [designer.available, showToast]
+    [designer.available, showToast, t, money]
   );
 
   const submitOnboarding = useCallback(() => {
     setDesigner((d) => ({ ...d, onboardingSubmitted: true }));
-    showToast('تم استلام طلبك بنجاح!', 'success');
-  }, [showToast]);
+    showToast(t('designer.joinReceived'), 'success');
+  }, [showToast, t]);
 
   const resetOnboarding = useCallback(() => setDesigner((d) => ({ ...d, onboardingSubmitted: false })), []);
 
   const value = {
     toasts,
     showToast,
+    dismissToast,
     brief,
     patchBrief,
     setBriefService,
@@ -274,7 +309,7 @@ export function AppStoreProvider({ children }) {
     checkout,
     submitBriefOrder,
     project,
-    appendChatMessage,
+    sendChatMessage,
     submitRevisionRequest,
     approveDraft,
     setRating,

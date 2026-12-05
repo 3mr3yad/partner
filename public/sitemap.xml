@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://idea-square.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://idea-square.com/ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://idea-square.com/en" />
+  </url>
+  <url>
+    <loc>https://idea-square.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://idea-square.com/ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://idea-square.com/en" />
+  </url>
+  <url>
+    <loc>https://idea-square.com/ar/brief</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://idea-square.com/en/brief" />
+  </url>
+  <url>
+    <loc>https://idea-square.com/en/brief</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://idea-square.com/ar/brief" />
+  </url>
+  <url>
+    <loc>https://idea-square.com/ar/designer/join</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://idea-square.com/en/designer/join" />
+  </url>
+  <url>
+    <loc>https://idea-square.com/en/designer/join</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://idea-square.com/ar/designer/join" />
+  </url>
+</urlset>

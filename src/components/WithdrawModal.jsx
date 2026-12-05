@@ -1,63 +1,77 @@
 import { useState } from 'react';
 import { useAppStore } from '../store/AppStore';
+import { useI18n } from '../i18n/I18nProvider';
+import { WITHDRAW_METHODS } from '../data/content';
+import { Modal } from './ui';
 
 export default function WithdrawModal() {
   const { designer, setWithdrawOpen, confirmWithdrawal } = useAppStore();
-  const [method, setMethod] = useState('InstaPay');
+  const { t, money } = useI18n();
+  const [method, setMethod] = useState('instapay');
   const [account, setAccount] = useState('');
   const [amount, setAmount] = useState('2000');
 
-  if (!designer.withdrawOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4" role="dialog" aria-modal="true">
+    <Modal open={designer.withdrawOpen} onClose={() => setWithdrawOpen(false)}>
+      <div className="space-y-5">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-extrabold text-navy">طلب سحب الأرباح</h3>
-          <button onClick={() => setWithdrawOpen(false)} className="text-slate-400 hover:text-slate-600" aria-label="إغلاق">
+          <h3 className="text-lg font-bold text-white">{t('designer.withdrawTitle')}</h3>
+          <button
+            onClick={() => setWithdrawOpen(false)}
+            className="grid h-9 w-9 place-items-center rounded-xl text-mist transition hover:bg-white/10 hover:text-white"
+            aria-label={t('common.close')}
+          >
             <i className="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <div className="space-y-3 text-xs">
+
+        <div className="rounded-2xl border border-neon/20 bg-neon/5 p-4">
+          <div className="text-xs text-mist">{t('designer.available')}</div>
+          <div className="mt-1 text-2xl font-bold text-neon">{money(designer.available)}</div>
+        </div>
+
+        <div className="space-y-4">
           <div>
-            <label className="block font-bold text-navy mb-1">وسيلة السحب</label>
-            <select
-              value={method}
-              onChange={(e) => setMethod(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white outline-none"
-            >
-              <option value="InstaPay">InstaPay (تحويل فوري)</option>
-              <option value="فودافون كاش">فودافون كاش</option>
-            </select>
+            <label className="label">{t('designer.methodLabel')}</label>
+            <div className="grid grid-cols-2 gap-2">
+              {WITHDRAW_METHODS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setMethod(id)}
+                  className={`rounded-2xl border px-3 py-3 text-xs font-bold transition ${
+                    method === id ? 'border-neon bg-neon/10 text-white shadow-neon-sm' : 'border-white/10 bg-white/5 text-mist hover:border-white/30'
+                  }`}
+                >
+                  {t(`designer.methods.${id}`)}
+                </button>
+              ))}
+            </div>
           </div>
           <div>
-            <label className="block font-bold text-navy mb-1">عنوان InstaPay أو رقم المحفظة</label>
+            <label className="label">{t('designer.accountLabel')}</label>
             <input
               type="text"
               value={account}
               onChange={(e) => setAccount(e.target.value)}
-              placeholder="username@instapay أو 010xxxxxxxx"
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none"
+              placeholder={t('designer.accountPlaceholder')}
+              className="input"
+              dir="ltr"
             />
           </div>
           <div>
-            <label className="block font-bold text-navy mb-1">المبلغ المطلوب (ج.م)</label>
-            <input
-              type="number"
-              min="500"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none"
-            />
+            <label className="label">{t('designer.amountLabel')}</label>
+            <input type="number" min="500" value={amount} onChange={(e) => setAmount(e.target.value)} className="input" dir="ltr" />
           </div>
         </div>
+
         <button
           onClick={() => confirmWithdrawal(parseInt(amount, 10), method)}
-          className="w-full bg-navy hover:bg-navy-light text-white font-bold py-2.5 rounded-xl text-sm"
+          className="btn-neon w-full py-3 text-sm"
         >
-          تأكيد طلب السحب
+          <i className="fa-solid fa-paper-plane"></i> {t('designer.confirmWithdraw')}
         </button>
       </div>
-    </div>
+    </Modal>
   );
 }

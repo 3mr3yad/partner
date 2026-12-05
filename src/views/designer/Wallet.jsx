@@ -1,75 +1,138 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '../../store/AppStore';
-import { egp } from '../../lib/format';
+import { useI18n } from '../../i18n/I18nProvider';
+import { TX_STATUS_STYLES } from '../../data/content';
+import { cx, fmt } from '../../lib/format';
+import { fadeUp, stagger } from '../../lib/motion';
+import { CountUp, Page, SectionHeading, SpotlightCard } from '../../components/ui';
+
+function Amount({ value }) {
+  const { lang, t } = useI18n();
+  const c = t('common.currency');
+  return (
+    <>
+      {lang === 'en' && <span className="me-1 text-base text-mist">{c}</span>}
+      <CountUp value={value} format={fmt} />
+      {lang === 'ar' && <span className="ms-1 text-base text-mist">{c}</span>}
+    </>
+  );
+}
 
 export default function Wallet() {
   const { designer, setWithdrawOpen } = useAppStore();
+  const { t, m, money } = useI18n();
+
+  const txLabel = (tx) => {
+    if (tx.kind === 'earning') return t('designer.tx.earning', { ref: tx.ref, item: t(`designer.txItems.${tx.item}`) });
+    return t(`designer.tx.${tx.kind}`, { method: t(`designer.methodShort.${tx.method}`) });
+  };
+  const amountClass = (tx) =>
+    tx.amount < 0 ? 'text-white/80' : tx.status === 'escrow' ? 'text-amber-300' : 'text-neon';
+
+  const action = (
+    <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} onClick={() => setWithdrawOpen(true)} className="btn-neon px-5 py-3 text-sm">
+      <i className="fa-solid fa-money-bill-transfer"></i>
+      {t('designer.withdraw')}
+    </motion.button>
+  );
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-navy">المحفظة والأرباح</h2>
-          <p className="text-xs sm:text-sm text-slate-500">تُضاف أرباحك تلقائياً للرصيد المتاح فور اعتماد العميل للمشروع</p>
-        </div>
-        <button
-          onClick={() => setWithdrawOpen(true)}
-          className="bg-teal hover:bg-teal-light text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2"
-        >
-          <i className="fa-solid fa-money-bill-transfer"></i>
-          <span>طلب سحب الأرباح</span>
-        </button>
-      </div>
+    <Page className="space-y-8">
+      <SectionHeading kicker={t('designer.walletKicker')} title={t('designer.walletTitle')} sub={t('designer.walletSub')} action={action} />
 
-      {/* Wallet Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div className="text-xs font-bold text-slate-500 mb-1 flex items-center gap-1.5">
-            <i className="fa-solid fa-hourglass-half text-amber-500"></i> الرصيد المعلق (Escrow - قيد التنفيذ)
-          </div>
-          <div className="text-2xl font-extrabold text-navy mt-2">{egp(designer.escrow)}</div>
-        </div>
-        <div className="bg-navy text-white rounded-2xl p-5 shadow-md">
-          <div className="text-xs font-bold text-teal-light mb-1 flex items-center gap-1.5">
-            <i className="fa-solid fa-wallet"></i> الرصيد المتاح للسحب
-          </div>
-          <div className="text-2xl font-extrabold mt-2">{egp(designer.available)}</div>
-        </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <div className="text-xs font-bold text-slate-500 mb-1 flex items-center gap-1.5">
-            <i className="fa-solid fa-chart-line text-emerald-500"></i> إجمالي الأرباح المحققة
-          </div>
-          <div className="text-2xl font-extrabold text-navy mt-2">{egp(designer.total)}</div>
-        </div>
-      </div>
+      <motion.div variants={stagger(0.1)} initial="hidden" animate="show" className="grid gap-5 sm:grid-cols-3">
+        <motion.div variants={fadeUp}>
+          <SpotlightCard className="card h-full p-6">
+            <div className="flex items-center gap-2 text-xs font-bold text-mist">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-amber-400/15 text-amber-300">
+                <i className="fa-solid fa-hourglass-half"></i>
+              </span>
+              {t('designer.escrow')}
+            </div>
+            <div className="mt-4 text-3xl font-bold text-white">
+              <Amount value={designer.escrow} />
+            </div>
+          </SpotlightCard>
+        </motion.div>
 
-      {/* Transactions Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-        <div className="p-4 border-b border-slate-100 font-bold text-navy text-sm">سجل المعاملات الأخيرة</div>
+        <motion.div variants={fadeUp}>
+          <div className="relative h-full overflow-hidden rounded-3xl border border-neon/40 bg-gradient-to-br from-night-3 to-night-2 p-6 shadow-neon">
+            <div className="absolute -top-16 -end-16 h-40 w-40 animate-blob rounded-full bg-neon/25 blur-3xl"></div>
+            <div className="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_40%,rgba(57,255,136,.08)_50%,transparent_60%)] bg-[length:200%_100%]"></div>
+            <div className="relative flex items-center gap-2 text-xs font-bold text-neon">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-neon text-night">
+                <i className="fa-solid fa-wallet"></i>
+              </span>
+              {t('designer.available')}
+            </div>
+            <div className="relative mt-4 text-3xl font-bold text-white text-glow">
+              <Amount value={designer.available} />
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div variants={fadeUp}>
+          <SpotlightCard className="card h-full p-6">
+            <div className="flex items-center gap-2 text-xs font-bold text-mist">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-electric/15 text-electric-light">
+                <i className="fa-solid fa-chart-line"></i>
+              </span>
+              {t('designer.total')}
+            </div>
+            <div className="mt-4 text-3xl font-bold text-white">
+              <Amount value={designer.total} />
+            </div>
+          </SpotlightCard>
+        </motion.div>
+      </motion.div>
+
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-white/10 p-5 text-sm font-bold text-white">
+          <i className="fa-solid fa-receipt text-neon"></i>
+          {t('designer.txTitle')}
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-right text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold">
+          <table className="w-full text-start text-xs">
+            <thead className="bg-white/[0.03] font-bold text-mist">
               <tr>
-                <th className="p-3.5">العملية</th>
-                <th className="p-3.5">التاريخ</th>
-                <th className="p-3.5">المبلغ</th>
-                <th className="p-3.5">الحالة</th>
+                {m.designer.cols.map((c) => (
+                  <th key={c} className="whitespace-nowrap p-4 text-start">
+                    {c}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
-              {designer.transactions.map((tx) => (
-                <tr key={tx.id}>
-                  <td className="p-3.5 font-bold text-navy">{tx.label}</td>
-                  <td className="p-3.5 text-slate-500">{tx.date}</td>
-                  <td className={`p-3.5 font-bold ${tx.amountClass}`}>{tx.amount}</td>
-                  <td className="p-3.5">
-                    <span className={`${tx.statusClass} px-2.5 py-1 rounded-full font-bold`}>{tx.status}</span>
-                  </td>
-                </tr>
-              ))}
+            <tbody className="divide-y divide-white/5">
+              <AnimatePresence initial={false}>
+                {designer.transactions.map((tx) => (
+                  <motion.tr
+                    key={tx.id}
+                    layout
+                    initial={{ opacity: 0, backgroundColor: 'rgba(57,255,136,0.15)' }}
+                    animate={{ opacity: 1, backgroundColor: 'rgba(57,255,136,0)' }}
+                    transition={{ duration: 1.2 }}
+                    className="transition-colors hover:bg-white/[0.03]"
+                  >
+                    <td className="p-4 font-bold text-white">{txLabel(tx)}</td>
+                    <td className="whitespace-nowrap p-4 text-mist" dir="ltr">
+                      {tx.date ?? t('common.today')}
+                    </td>
+                    <td className={cx('whitespace-nowrap p-4 font-bold', amountClass(tx))}>
+                      {tx.amount < 0 ? '−' : '+'}
+                      {money(Math.abs(tx.amount))}
+                    </td>
+                    <td className="p-4">
+                      <span className={cx('whitespace-nowrap rounded-full border px-2.5 py-1 font-bold', TX_STATUS_STYLES[tx.status])}>
+                        {t(`designer.txStatus.${tx.status}`)}
+                      </span>
+                    </td>
+                  </motion.tr>
+                ))}
+              </AnimatePresence>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </Page>
   );
 }

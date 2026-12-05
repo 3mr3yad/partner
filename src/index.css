@@ -2,26 +2,119 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Cairo', sans-serif;
-  background-color: #F8FAFC;
-  color: #1E293B;
-  overflow-x: hidden;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-night text-white antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(57, 255, 136, 0.35);
+    color: #fff;
+  }
+  input::placeholder {
+    color: rgba(154, 166, 200, 0.55);
+  }
+  select option {
+    background: #0a1330;
+  }
 }
 
-/* Diagonal Repeating Watermark Overlay */
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/[0.07] bg-night-2/80 shadow-card backdrop-blur;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-white/10 bg-night/60 px-4 py-3 text-sm text-white outline-none transition
+      focus:border-neon/70 focus:ring-4 focus:ring-neon/10;
+  }
+  .label {
+    @apply mb-2.5 block text-sm font-bold text-white;
+  }
+  .kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-neon/25 bg-neon/10 px-3 py-1.5 text-xs font-bold text-neon;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition-all duration-300 active:scale-[.97];
+  }
+  .btn-neon {
+    @apply btn bg-neon text-night shadow-neon-sm hover:bg-neon-light hover:shadow-neon;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-neon/50 hover:bg-white/10;
+  }
+  .btn-blue {
+    @apply btn bg-electric text-white shadow-blue hover:bg-electric-light;
+  }
+  .chip {
+    @apply rounded-full border px-4 py-2 text-xs font-bold transition-colors duration-200;
+  }
+  .chip-on {
+    @apply border-neon bg-neon text-night shadow-neon-sm;
+  }
+  .chip-off {
+    @apply border-white/10 bg-white/5 text-mist hover:border-neon/40 hover:text-white;
+  }
+}
+
+@layer utilities {
+  .text-neon-gradient {
+    background-image: linear-gradient(90deg, #39ff88, #22e1ff, #3d7bff, #39ff88);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient 6s ease infinite;
+  }
+  .text-glow {
+    text-shadow: 0 0 18px rgba(57, 255, 136, 0.55);
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Mouse-follow glow on cards (SpotlightCard sets --x / --y) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), rgba(57, 255, 136, 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Diagonal repeating watermark overlay */
 .watermark-overlay {
   background-image: repeating-linear-gradient(
     -35deg,
-    rgba(27, 42, 74, 0.08) 0px,
-    rgba(27, 42, 74, 0.08) 1px,
+    rgba(255, 255, 255, 0.07) 0px,
+    rgba(255, 255, 255, 0.07) 1px,
     transparent 1px,
     transparent 60px
   );
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
 }
 
-/* Voice Waveform Animation */
+/* Voice waveform */
 @keyframes wave {
   0%, 100% { height: 6px; }
   50% { height: 22px; }
@@ -33,7 +126,28 @@ body {
 .wave-bar:nth-child(3) { animation-delay: 0.3s; }
 .wave-bar:nth-child(4) { animation-delay: 0.45s; }
 .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+.wave-bar:nth-child(6) { animation-delay: 0.75s; }
+.wave-bar:nth-child(7) { animation-delay: 0.9s; }
 
-/* Hide scrollbar for horizontal chips on mobile */
+/* Typing indicator */
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot {
+  animation: typing 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,34 +1,50 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useAppStore } from '../store/AppStore';
+import { useI18n } from '../i18n/I18nProvider';
+import { Modal } from './ui';
 
 export default function RatingModal() {
   const { project, setRating, closeRatingModal } = useAppStore();
-  if (!project.ratingOpen) return null;
+  const { t } = useI18n();
+  const [hover, setHover] = useState(0);
+  const shown = hover || project.rating;
 
   return (
-    <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4" role="dialog" aria-modal="true">
-        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">
+    <Modal open={project.ratingOpen} onClose={closeRatingModal} className="text-center">
+      <div className="space-y-4">
+        <motion.div
+          initial={{ scale: 0, rotate: -30 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.15 }}
+          className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-neon text-2xl text-night shadow-neon"
+        >
           <i className="fa-solid fa-award"></i>
-        </div>
-        <h3 className="text-lg font-extrabold text-navy">تم اعتماد التصميم بنجاح!</h3>
-        <p className="text-xs text-slate-500">
-          تم فتح تحميل النسخة النظيفة بدون علامة مائية، وتحويل الأرباح للمتخصص. كيف كانت تجربتك؟
-        </p>
-        <div className="flex justify-center gap-2 text-2xl text-slate-300">
+        </motion.div>
+        <h3 className="text-lg font-bold text-white">{t('project.ratingTitle')}</h3>
+        <p className="text-sm text-mist">{t('project.ratingText')}</p>
+        <div className="flex justify-center gap-2 text-3xl" onMouseLeave={() => setHover(0)} dir="ltr">
           {[1, 2, 3, 4, 5].map((n) => (
-            <i
+            <motion.button
               key={n}
+              type="button"
+              aria-label={`${n}`}
+              onMouseEnter={() => setHover(n)}
               onClick={() => setRating(n)}
-              className={`fa-solid fa-star cursor-pointer hover:text-amber-400 transition ${
-                project.rating ? (n <= project.rating ? 'text-amber-400' : 'text-slate-300') : ''
-              }`}
-            ></i>
+              whileHover={{ scale: 1.25, rotate: 8 }}
+              whileTap={{ scale: 0.85 }}
+              animate={n <= shown ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+              transition={{ duration: 0.25 }}
+              className={n <= shown ? 'text-neon drop-shadow-[0_0_10px_rgba(57,255,136,.7)]' : 'text-white/15'}
+            >
+              <i className="fa-solid fa-star"></i>
+            </motion.button>
           ))}
         </div>
-        <button onClick={closeRatingModal} className="w-full bg-teal hover:bg-teal-light text-white font-bold py-2.5 rounded-xl text-sm">
-          إرسال التقييم وإغلاق
+        <button onClick={closeRatingModal} className="btn-neon w-full py-3 text-sm">
+          {t('project.ratingSubmit')}
         </button>
       </div>
-    </div>
+    </Modal>
   );
 }
