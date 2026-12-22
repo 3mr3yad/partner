@@ -29,7 +29,9 @@ import { ForwardArrow } from '../../../components/ui';
  */
 
 const SLIDE_MS = 8000;
-const FLIP_S = 1.05;
+const FLIP_S = 1.6;
+// Slow in, slow out: the turn eases off gently instead of springing.
+const FLIP_EASE = [0.65, 0, 0.35, 1];
 const pad = (n) => String(n).padStart(2, '0');
 const SCENE_BG = '#140134';
 
@@ -79,9 +81,9 @@ function Rays({ reduce, pulse }) {
         key={pulse}
         className="absolute h-[40cqw] w-[40cqw] rounded-full bg-[radial-gradient(circle,rgba(235,135,252,.5),rgba(182,81,252,.25)_35%,transparent_70%)]"
         style={{ x: '-50%', y: '-50%' }}
-        initial={reduce ? false : { scale: 0.7, opacity: 1 }}
+        initial={reduce ? false : { scale: 0.85, opacity: 0.85 }}
         animate={{ scale: 1, opacity: 0.5 }}
-        transition={{ delay: FLIP_S * 0.8, duration: 1.2, ease: 'easeOut' }}
+        transition={{ delay: FLIP_S * 0.75, duration: 1.8, ease: 'easeOut' }}
       />
     </div>
   );
@@ -103,7 +105,7 @@ function Links({ id }) {
           vectorEffect="non-scaling-stroke"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: FLIP_S * 0.7 + i * 0.06, ease: EASE }}
+          transition={{ duration: 1, delay: FLIP_S * 0.7 + i * 0.08, ease: EASE }}
         />
       ))}
     </svg>
@@ -135,13 +137,13 @@ function ToolIcon({ icon, slot, i, reduce }) {
         className="block will-change-transform"
         initial={{ ...home, scale: 0.2, opacity: 0 }}
         animate={{ x: '0cqw', y: '0cqw', scale: 1, opacity: 1 }}
-        exit={{ ...home, scale: 0.2, opacity: 0, transition: { duration: 0.45, ease: [0.4, 0, 0.6, 1] } }}
-        transition={{ type: 'spring', stiffness: 70, damping: 15, delay: FLIP_S * 0.55 + i * 0.07, opacity: { duration: 0.35, delay: FLIP_S * 0.55 + i * 0.07 } }}
+        exit={{ ...home, scale: 0.2, opacity: 0, transition: { duration: 0.7, ease: [0.55, 0, 0.45, 1], delay: i * 0.03 } }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: FLIP_S * 0.6 + i * 0.08, opacity: { duration: 0.6, delay: FLIP_S * 0.6 + i * 0.08 } }}
       >
         <motion.span
           className="block will-change-transform"
-          animate={reduce ? undefined : { y: ['0cqw', i % 2 ? '-1cqw' : '1cqw', '0cqw'], rotate: [0, i % 2 ? 3 : -3, 0] }}
-          transition={{ duration: 5 + i * 0.8, repeat: Infinity, ease: 'easeInOut' }}
+          animate={reduce ? undefined : { y: ['0cqw', i % 2 ? '-0.7cqw' : '0.7cqw', '0cqw'], rotate: [0, i % 2 ? 2 : -2, 0] }}
+          transition={{ duration: 6.5 + i * 0.8, repeat: Infinity, ease: 'easeInOut' }}
         >
           <GlassIcon icon={icon} size={i % 3 === 1 ? 10.5 : 8.5} />
         </motion.span>
@@ -182,7 +184,7 @@ function CardFace({ service, title, back, live }) {
           className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent"
           initial={{ x: '-120%', skewX: -18 }}
           animate={{ x: '260%' }}
-          transition={{ delay: FLIP_S * 0.85, duration: 0.9, ease: 'easeInOut' }}
+          transition={{ delay: FLIP_S * 0.9, duration: 1.4, ease: 'easeInOut' }}
         />
       )}
     </div>
@@ -216,8 +218,8 @@ function useCardAngle(flip, progress, reduce) {
   const flipAngle = useMotionValue(0);
   const drag = useMotionValue(0);
   const lean = useSpring(
-    useTransform(progress, (p) => (reduce ? 0 : -30 * Math.pow(Math.max(0, (p - 0.45) / 0.55), 2.2))),
-    { stiffness: 50, damping: 20 },
+    useTransform(progress, (p) => (reduce ? 0 : -9 * Math.pow(Math.max(0, (p - 0.7) / 0.3), 2))),
+    { stiffness: 30, damping: 18 },
   );
   const total = useTransform([flipAngle, lean, drag], ([f, l, d]) => f + l + d);
 
@@ -229,11 +231,10 @@ function useCardAngle(flip, progress, reduce) {
     }
     // Carry on from exactly where the card is: fold the lean and any drag into the flip so
     // nothing snaps back, then let one spring (keeping the current velocity) take it round.
-    const velocity = flipAngle.getVelocity() + lean.getVelocity() + drag.getVelocity();
     flipAngle.set(flipAngle.get() + lean.get() + drag.get());
     lean.jump(0);
     drag.jump(0);
-    const controls = animate(flipAngle, flip.rot, { type: 'spring', stiffness: 46, damping: 13, mass: 1, velocity, restDelta: 0.01 });
+    const controls = animate(flipAngle, flip.rot, { duration: FLIP_S, ease: FLIP_EASE });
     return () => controls.stop();
   }, [flip.flips, flip.rot, reduce, flipAngle, drag, lean]);
 
@@ -268,9 +269,9 @@ function useHandMotion(angle) {
   const half = CARD.w / 2;
   const rad = (a) => (a * Math.PI) / 180;
   const x = useTransform(angle, (a) => `${-half * (1 - Math.abs(Math.cos(rad(a))))}cqw`);
-  const y = useTransform(angle, (a) => `${-1.6 * Math.abs(Math.sin(rad(a)))}cqw`);
-  const rotate = useTransform(angle, (a) => -12 * Math.abs(Math.sin(rad(a))));
-  const scale = useTransform(angle, (a) => 1 + 0.06 * Math.abs(Math.sin(rad(a))));
+  const y = useTransform(angle, (a) => `${-1 * Math.abs(Math.sin(rad(a)))}cqw`);
+  const rotate = useTransform(angle, (a) => -7 * Math.abs(Math.sin(rad(a))));
+  const scale = useTransform(angle, (a) => 1 + 0.03 * Math.abs(Math.sin(rad(a))));
   return { x, y, rotate, scale };
 }
 
@@ -283,8 +284,8 @@ function HandLayer({ src, z, motionStyle, reduce }) {
           alt=""
           draggable="false"
           className="block w-full drop-shadow-[0_3cqw_4cqw_rgba(10,0,30,.55)] [mask-image:linear-gradient(135deg,black_68%,transparent_92%)]"
-          animate={reduce ? undefined : { x: ['0cqw', '0.3cqw', '0cqw'], y: ['0cqw', '0.5cqw', '0cqw'] }}
-          transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
+          animate={reduce ? undefined : { x: ['0cqw', '0.2cqw', '0cqw'], y: ['0cqw', '0.35cqw', '0cqw'] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
         />
       </motion.div>
     </div>
@@ -300,8 +301,8 @@ function Scene({ index, dir, labels, progress, reduce, onFlip, onHold }) {
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [5, -5]), { stiffness: 60, damping: 16 });
-  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 60, damping: 16 });
+  const tiltX = useSpring(useTransform(my, [-0.5, 0.5], [3, -3]), { stiffness: 35, damping: 20 });
+  const tiltY = useSpring(useTransform(mx, [-0.5, 0.5], [-3.5, 3.5]), { stiffness: 35, damping: 20 });
 
   useEffect(() => {
     if (reduce) return undefined;
@@ -345,7 +346,7 @@ function Scene({ index, dir, labels, progress, reduce, onFlip, onHold }) {
       setPreview(null);
       onFlip(deg < 0 ? 1 : -1);
     } else {
-      animate(drag, 0, { type: 'spring', stiffness: 160, damping: 16, onComplete: () => setPreview(null) });
+      animate(drag, 0, { duration: 0.7, ease: [0.22, 1, 0.36, 1], onComplete: () => setPreview(null) });
     }
   };
 
@@ -387,9 +388,9 @@ function Copy({ service, dir, onOrder }) {
   const { t, m } = useI18n();
   const copy = m.services[service.id];
   const item = {
-    hidden: { opacity: 0, x: 28 * dir },
-    show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: EASE } },
-    exit: { opacity: 0, x: -20 * dir, transition: { duration: 0.25 } },
+    hidden: { opacity: 0, x: 18 * dir },
+    show: { opacity: 1, x: 0, transition: { duration: 0.8, ease: EASE } },
+    exit: { opacity: 0, x: -12 * dir, transition: { duration: 0.35, ease: 'easeIn' } },
   };
   return (
     <motion.div
