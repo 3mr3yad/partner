@@ -8,6 +8,41 @@ import { ForwardArrow, Logo } from './ui';
 
 const pillSpring = { type: 'spring', stiffness: 420, damping: 34 };
 
+const Divider = ({ from = 'lg:block' }) => <span className={cx('hidden h-8 w-px bg-white/15', from)} aria-hidden="true" />;
+
+function NavTabs({ tabs, route, path, t, className }) {
+  return (
+    <LayoutGroup id="subnav">
+      <nav className={cx('no-scrollbar flex items-center gap-1 overflow-x-auto', className)}>
+        {tabs.map((tab) => {
+          const active = route === tab.route;
+          return (
+            <Link
+              key={tab.route}
+              to={path(tab.route)}
+              aria-current={active ? 'page' : undefined}
+              className={cx(
+                'relative flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors 2xl:px-3.5 2xl:text-[1.05rem]',
+                active ? 'text-white' : 'text-white/70 hover:text-white'
+              )}
+            >
+              {active && (
+                <motion.span
+                  layoutId="subnav-underline"
+                  transition={pillSpring}
+                  className="absolute inset-x-3 -bottom-0.5 2xl:inset-x-3.5 h-0.5 rounded-full bg-gradient-to-r from-violet-deep to-violet-pink"
+                />
+              )}
+              <i className={cx('fa-solid relative text-[0.95em]', tab.icon)}></i>
+              <span className="relative">{t(tab.label)}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </LayoutGroup>
+  );
+}
+
 export default function Header() {
   const navigate = useNavigate();
   const { t, path, route, switchLang, lang } = useI18n();
@@ -20,6 +55,16 @@ export default function Header() {
     lastRoute.current[mode] = route;
   }, [mode, route]);
 
+  // Publish the header's height as --header-h so pinned sections can sit right under it.
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -30,56 +75,72 @@ export default function Header() {
 
   const modes = [
     { id: 'client', icon: 'fa-briefcase', label: t('nav.clientMode') },
-    { id: 'designer', icon: 'fa-pen-nib', label: t('nav.designerMode') },
+    { id: 'designer', icon: 'fa-pen', label: t('nav.designerMode') },
   ];
+
+  const navProps = { tabs, route, path, t };
 
   return (
     <header
+      ref={headerRef}
       className={cx(
         'sticky top-0 z-40 border-b transition-all duration-300',
-        scrolled ? 'border-white/10 bg-night/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,.8)] backdrop-blur-xl' : 'border-transparent bg-night/40 backdrop-blur'
+        scrolled ? 'border-white/10 bg-ink/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,.8)] backdrop-blur-xl' : 'border-transparent bg-ink'
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 py-3">
-          <Link to={path('/')} aria-label="idea²">
-            <Logo />
-          </Link>
+      <div className="container-site">
+        <div className="flex items-center justify-between gap-3 py-3 lg:gap-5 lg:py-4">
+          <div className="flex items-center gap-4 2xl:gap-8">
+            <Link to={path('/')} aria-label={t('brand.name')} className="shrink-0">
+              <Logo />
+            </Link>
+            <Divider from="min-[1340px]:block" />
+            <NavTabs {...navProps} className="hidden min-[1340px]:flex" />
+          </div>
 
-          <div className="flex items-center gap-2">
-            {/* Mode switcher with sliding neon pill */}
+          <div className="flex items-center gap-2 sm:gap-3 2xl:gap-5">
+            <Divider from="min-[1340px]:block" />
+
+            {/* Mode switcher with sliding pill */}
             <LayoutGroup id="mode">
-              <div className="flex items-center rounded-2xl border border-white/10 bg-night-2/80 p-1">
+              <div className="flex items-center rounded-full border border-white/20 bg-ink-3/70 p-1">
                 {modes.map((md) => {
                   const active = mode === md.id;
                   return (
                     <button
                       key={md.id}
                       onClick={() => navigate(path(lastRoute.current[md.id]))}
+                      aria-pressed={active}
                       className={cx(
-                        'relative flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition-colors sm:px-4 sm:text-sm',
-                        active ? 'text-night' : 'text-mist hover:text-white'
+                        'relative flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-colors sm:px-4 sm:text-sm',
+                        active ? 'text-ink' : 'text-white/85 hover:text-white'
                       )}
                     >
                       {active && (
-                        <motion.span layoutId="mode-pill" transition={pillSpring} className="absolute inset-0 rounded-xl bg-neon shadow-neon-sm" />
+                        <motion.span
+                          layoutId="mode-pill"
+                          transition={pillSpring}
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-light to-violet shadow-violet"
+                        />
                       )}
-                      <i className={`fa-solid ${md.icon} relative`}></i>
-                      <span className="relative">{md.label}</span>
+                      <i className={`fa-solid ${md.icon} relative text-[0.9em]`}></i>
+                      <span className="relative hidden sm:inline">{md.label}</span>
                     </button>
                   );
                 })}
               </div>
             </LayoutGroup>
 
+            <Divider />
+
             {/* Language switch */}
             <motion.button
               whileTap={{ scale: 0.92 }}
               onClick={switchLang}
               title={t('nav.otherLang')}
-              className="flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-night-2/80 px-3 text-sm font-bold text-white transition-colors hover:border-neon/50"
+              className="flex h-10 items-center gap-2 rounded-full px-2 whitespace-nowrap text-base font-semibold text-white transition-colors hover:text-violet-light sm:text-lg"
             >
-              <i className="fa-solid fa-globe text-neon"></i>
+              <i className="fa-solid fa-globe text-[0.95em]"></i>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={lang}
@@ -95,47 +156,15 @@ export default function Header() {
               <span className="sm:hidden">{t('nav.otherLangShort')}</span>
             </motion.button>
 
-            <Link to={path('/brief')} className="btn-neon hidden h-10 px-4 text-sm lg:inline-flex">
+            <Link to={path('/brief')} className="btn-brand group hidden h-11 whitespace-nowrap rounded-full px-5 text-base lg:inline-flex">
               {t('nav.startProject')}
-              <ForwardArrow className="text-xs" />
+              <ForwardArrow className="text-sm transition-transform duration-300 group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
 
-        {/* Sub-navigation with sliding pill */}
-        <LayoutGroup id={`subnav-${mode}`}>
-          <nav className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-3">
-            {tabs.map((tab) => {
-              const active = route === tab.route;
-              return (
-                <Link
-                  key={tab.route}
-                  to={path(tab.route)}
-                  className={cx(
-                    'relative flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm',
-                    active ? 'text-white' : 'text-mist hover:text-white'
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="subnav-pill"
-                      transition={pillSpring}
-                      className="absolute inset-0 rounded-xl border border-neon/30 bg-neon/10"
-                    />
-                  )}
-                  <i className={cx('fa-solid relative', tab.icon, active && 'text-neon')}></i>
-                  <span className="relative">{t(tab.label)}</span>
-                  {tab.badge && (
-                    <span className="relative flex items-center gap-1 rounded-full bg-neon px-1.5 py-0.5 text-[10px] font-bold text-night">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-night"></span>
-                      {t(tab.badge)}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-        </LayoutGroup>
+        {/* Below 1340px the tabs get their own scrollable row */}
+        <NavTabs {...navProps} className="-mx-1 pb-2 min-[1340px]:hidden" />
       </div>
     </header>
   );

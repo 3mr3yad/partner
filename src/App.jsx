@@ -9,6 +9,7 @@ import WithdrawModal from './components/WithdrawModal';
 import { Confetti, ScrollProgress } from './components/ui';
 import { LANGS, preferredLang, useI18n } from './i18n/I18nProvider';
 import { useAppStore } from './store/AppStore';
+import { smoothScrollTo, startSmoothScroll, stopSmoothScroll } from './lib/smoothScroll';
 import ClientHome from './views/client/ClientHome';
 import SmartBrief from './views/client/SmartBrief';
 import ProjectRoom from './views/client/ProjectRoom';
@@ -31,7 +32,12 @@ export default function App() {
   const { project } = useAppStore();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startSmoothScroll();
+    return stopSmoothScroll;
+  }, []);
+
+  useEffect(() => {
+    smoothScrollTo(0);
   }, [route]);
 
   return (
@@ -40,7 +46,7 @@ export default function App() {
       <ToastContainer />
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <main className="container-site flex-1 py-6 sm:py-10">
         <AnimatePresence mode="wait" initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Navigate to={`/${preferredLang()}`} replace />} />

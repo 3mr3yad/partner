@@ -20,10 +20,10 @@ function JobCard({ job, onAccept }) {
       exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.25 } }}
       transition={{ type: 'spring', stiffness: 300, damping: 26 }}
     >
-      <SpotlightCard className="card flex h-full flex-col justify-between p-5 transition-colors hover:border-neon/30">
+      <SpotlightCard className="card flex h-full flex-col justify-between p-5 transition-colors hover:border-violet/30">
         <div>
           <div className="mb-4 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 rounded-full border border-neon/25 bg-neon/10 px-2.5 py-1 text-[11px] font-bold text-neon">
+            <span className="flex items-center gap-1.5 rounded-full border border-violet/25 bg-violet/10 px-2.5 py-1 text-[11px] font-bold text-violet">
               <i className={`fa-solid ${serviceIcon(job.type)}`}></i>
               {t(`designer.typeLabels.${job.type}`)}
             </span>
@@ -37,7 +37,7 @@ function JobCard({ job, onAccept }) {
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
             <span className="rounded-lg bg-white/5 px-2.5 py-1 font-semibold text-white/80">
-              <i className="fa-regular fa-clock me-1 text-neon"></i> {copy.deadline}
+              <i className="fa-regular fa-clock me-1 text-violet"></i> {copy.deadline}
             </span>
             {job.urgent && (
               <span className="rounded-lg bg-rose-500/15 px-2.5 py-1 font-semibold text-rose-300">
@@ -45,7 +45,7 @@ function JobCard({ job, onAccept }) {
               </span>
             )}
             {job.hasVoice && (
-              <span className="rounded-lg bg-electric/15 px-2.5 py-1 font-semibold text-electric-light">
+              <span className="rounded-lg bg-violet-pink/15 px-2.5 py-1 font-semibold text-violet-light">
                 <i className="fa-solid fa-microphone me-1"></i> {t('designer.hasVoice')}
               </span>
             )}
@@ -54,9 +54,9 @@ function JobCard({ job, onAccept }) {
         <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
           <div>
             <div className="text-[10px] text-mist">{t('designer.payout')}</div>
-            <div className="text-lg font-bold text-neon text-glow">{money(job.payout)}</div>
+            <div className="text-lg font-bold text-violet text-glow">{money(job.payout)}</div>
           </div>
-          <motion.button whileTap={{ scale: 0.92 }} onClick={() => onAccept(job.id)} className="btn-neon px-4 py-2.5 text-xs">
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => onAccept(job.id)} className="btn-violet px-4 py-2.5 text-xs">
             <i className="fa-solid fa-hand-pointer"></i> {t('designer.accept')}
           </motion.button>
         </div>
@@ -74,15 +74,15 @@ export default function JobBoard() {
 
   const filters = (
     <LayoutGroup id="job-filters">
-      <div className="flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-night-2/80 p-1">
+      <div className="flex flex-wrap gap-1 rounded-2xl border border-white/10 bg-ink-2/80 p-1">
         {JOB_FILTERS.map((f) => (
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={cx('relative rounded-xl px-4 py-2 text-xs font-bold transition-colors', filter === f ? 'text-night' : 'text-mist hover:text-white')}
+            className={cx('relative rounded-xl px-4 py-2 text-xs font-bold transition-colors', filter === f ? 'text-ink' : 'text-mist hover:text-white')}
           >
             {filter === f && (
-              <motion.span layoutId="job-filter-pill" className="absolute inset-0 rounded-xl bg-neon shadow-neon-sm" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
+              <motion.span layoutId="job-filter-pill" className="absolute inset-0 rounded-xl bg-violet shadow-violet-sm" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
             )}
             <span className="relative">{t(`designer.filters.${f}`)}</span>
           </button>
@@ -123,7 +123,7 @@ export default function JobBoard() {
             className="border-t border-white/10 pt-8"
           >
             <h3 className="mb-5 flex items-center gap-2 text-lg font-bold text-white">
-              <i className="fa-solid fa-briefcase text-neon"></i>
+              <i className="fa-solid fa-briefcase text-violet"></i>
               {t('designer.currentTitle')}
             </h3>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -137,13 +137,13 @@ export default function JobBoard() {
                       initial={{ opacity: 0, scale: 0.85, y: 30 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                      className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-neon/30 bg-neon/[0.05] p-5"
+                      className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-violet/30 bg-violet/[0.05] p-5"
                     >
-                      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
+                      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-violet to-transparent"></div>
                       <div>
                         <div className="mb-3 flex items-center justify-between">
-                          <span className="flex items-center gap-1.5 rounded-full bg-neon px-2.5 py-1 text-[11px] font-bold text-night">
-                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-night"></span>
+                          <span className="flex items-center gap-1.5 rounded-full bg-violet px-2.5 py-1 text-[11px] font-bold text-ink">
+                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink"></span>
                             {t('designer.inProgress')}
                           </span>
                           <span className="text-xs font-bold text-white">{money(job.payout)}</span>
@@ -153,7 +153,7 @@ export default function JobBoard() {
                           {copy.brand} • {t('designer.deliveryIn', { deadline: copy.deadline })}
                         </p>
                       </div>
-                      <button onClick={() => navigate(path('/project'))} className="btn-ghost mt-5 w-full py-2.5 text-xs hover:bg-neon hover:text-night">
+                      <button onClick={() => navigate(path('/project'))} className="btn-ghost mt-5 w-full py-2.5 text-xs hover:bg-violet hover:text-ink">
                         {t('designer.openRoom')}
                       </button>
                     </motion.div>

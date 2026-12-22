@@ -25,9 +25,9 @@ export default function WithdrawModal() {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-neon/20 bg-neon/5 p-4">
+        <div className="rounded-2xl border border-violet/20 bg-violet/5 p-4">
           <div className="text-xs text-mist">{t('designer.available')}</div>
-          <div className="mt-1 text-2xl font-bold text-neon">{money(designer.available)}</div>
+          <div className="mt-1 text-2xl font-bold text-violet">{money(designer.available)}</div>
         </div>
 
         <div className="space-y-4">
@@ -40,7 +40,7 @@ export default function WithdrawModal() {
                   type="button"
                   onClick={() => setMethod(id)}
                   className={`rounded-2xl border px-3 py-3 text-xs font-bold transition ${
-                    method === id ? 'border-neon bg-neon/10 text-white shadow-neon-sm' : 'border-white/10 bg-white/5 text-mist hover:border-white/30'
+                    method === id ? 'border-violet bg-violet/10 text-white shadow-violet-sm' : 'border-white/10 bg-white/5 text-mist hover:border-white/30'
                   }`}
                 >
                   {t(`designer.methods.${id}`)}
@@ -67,7 +67,7 @@ export default function WithdrawModal() {
 
         <button
           onClick={() => confirmWithdrawal(parseInt(amount, 10), method)}
-          className="btn-neon w-full py-3 text-sm"
+          className="btn-violet w-full py-3 text-sm"
         >
           <i className="fa-solid fa-paper-plane"></i> {t('designer.confirmWithdraw')}
         </button>

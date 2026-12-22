@@ -3,11 +3,32 @@
 
 export const SITE_URL = 'https://idea-square.com';
 
+// tools: the six tools that float around the service in the home showcase.
 export const SERVICES = [
-  { id: 'reels', icon: 'fa-clapperboard', tint: 'from-neon to-emerald-400' },
-  { id: 'social', icon: 'fa-images', tint: 'from-electric to-cyan-400' },
-  { id: 'logo', icon: 'fa-bezier-curve', tint: 'from-cyan-400 to-neon' },
-  { id: 'motion', icon: 'fa-film', tint: 'from-indigo-500 to-electric' },
+  {
+    id: 'reels',
+    tools: ['fa-scissors', 'fa-closed-captioning', 'fa-music', 'fa-wand-magic-sparkles', 'fa-film', 'fa-volume-high'],
+    icon: 'fa-clapperboard',
+    tint: 'from-violet-deep to-violet',
+  },
+  {
+    id: 'social',
+    tools: ['fa-heart', 'fa-comment', 'fa-hashtag', 'fa-share-nodes', 'fa-chart-simple', 'fa-bullhorn'],
+    icon: 'fa-images',
+    tint: 'from-violet to-violet-pink',
+  },
+  {
+    id: 'logo',
+    tools: ['fa-pen-nib', 'fa-palette', 'fa-font', 'fa-shapes', 'fa-swatchbook', 'fa-bezier-curve'],
+    icon: 'fa-bezier-curve',
+    tint: 'from-violet-pink to-violet-light',
+  },
+  {
+    id: 'motion',
+    tools: ['fa-play', 'fa-wave-square', 'fa-layer-group', 'fa-bolt', 'fa-clapperboard', 'fa-sliders'],
+    icon: 'fa-film',
+    tint: 'from-violet-deep to-violet-pink',
+  },
 ];
 
 export const DEFAULT_PRICES = { reels: 4500, social: 4000, logo: 6000, motion: 5500 };
@@ -35,9 +56,9 @@ export const MOODS = [
   { id: 'minimal', tile: 'Minimalist', gradient: 'from-slate-800 to-slate-500' },
   { id: 'luxury', tile: 'Luxury', gradient: 'from-amber-600 to-yellow-300' },
   { id: 'vibrant', tile: 'Vibrant', gradient: 'from-pink-500 to-orange-400' },
-  { id: 'corporate', tile: 'Corporate', gradient: 'from-night-4 to-electric' },
+  { id: 'corporate', tile: 'Corporate', gradient: 'from-slate-900 to-blue-600' },
   { id: 'bold', tile: 'Bold', gradient: 'from-purple-700 to-indigo-500' },
-  { id: 'organic', tile: 'Organic', gradient: 'from-emerald-700 to-neon' },
+  { id: 'organic', tile: 'Organic', gradient: 'from-emerald-700 to-lime-400' },
 ];
 
 // Step-2 chip groups per service; `selected` are the defaults.
@@ -83,7 +104,7 @@ export const INITIAL_TRANSACTIONS = [
 ];
 
 export const TX_STATUS_STYLES = {
-  completed: 'bg-neon/10 text-neon border-neon/25',
+  completed: 'bg-violet/10 text-violet border-violet/25',
   transferred: 'bg-white/5 text-mist border-white/10',
   escrow: 'bg-amber-400/10 text-amber-300 border-amber-400/25',
   pending: 'bg-amber-400/10 text-amber-300 border-amber-400/25',

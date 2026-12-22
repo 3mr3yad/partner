@@ -16,7 +16,7 @@ function StatusTracker({ approved }) {
     <div className="relative grid grid-cols-4">
       <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-white/10"></div>
       <motion.div
-        className="absolute inset-x-[12.5%] top-5 h-1 origin-right rounded-full bg-gradient-to-l from-neon to-electric shadow-neon-sm ltr:origin-left ltr:bg-gradient-to-r"
+        className="absolute inset-x-[12.5%] top-5 h-1 origin-right rounded-full bg-gradient-to-l from-violet to-violet-pink shadow-violet-sm ltr:origin-left ltr:bg-gradient-to-r"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: current / 3 }}
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
@@ -32,12 +32,12 @@ function StatusTracker({ approved }) {
               transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.1 * i }}
               className={cx(
                 'relative grid h-11 w-11 place-items-center rounded-2xl text-sm',
-                done && 'bg-neon text-night',
-                active && 'bg-neon text-night shadow-neon',
-                !done && !active && 'border border-white/15 bg-night-3 text-mist'
+                done && 'bg-violet text-ink',
+                active && 'bg-violet text-ink shadow-violet',
+                !done && !active && 'border border-white/15 bg-ink-3 text-mist'
               )}
             >
-              {active && !approved && <span className="absolute inset-0 animate-ping rounded-2xl bg-neon/30"></span>}
+              {active && !approved && <span className="absolute inset-0 animate-ping rounded-2xl bg-violet/30"></span>}
               <i className={cx('fa-solid relative', done ? 'fa-check' : STATUS_ICONS[i])}></i>
             </motion.div>
             <span className={cx('text-[11px] font-semibold', active || done ? 'text-white' : 'text-mist')}>{label}</span>
@@ -65,7 +65,7 @@ function ChatMessage({ msg }) {
   }
   if (msg.sender === 'system') {
     return (
-      <motion.div {...anim} className="rounded-xl border border-neon/30 bg-neon/10 p-2.5 text-center text-[11px] font-bold text-neon">
+      <motion.div {...anim} className="rounded-xl border border-violet/30 bg-violet/10 p-2.5 text-center text-[11px] font-bold text-violet">
         <i className="fa-solid fa-circle-check me-1"></i> {t(msg.key)}
       </motion.div>
     );
@@ -73,11 +73,11 @@ function ChatMessage({ msg }) {
   if (msg.sender === 'designer') {
     return (
       <motion.div {...anim} className="flex items-end gap-2">
-        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-neon to-electric text-[10px] font-bold text-night">
+        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-violet-pink text-[10px] font-bold text-ink">
           {t('project.designerName').charAt(0)}
         </div>
-        <div className="max-w-[80%] rounded-2xl rounded-es-none border border-white/10 bg-night-3 p-3 text-white">
-          <div className="mb-1 text-[11px] font-bold text-neon">{t('project.designerName')}</div>
+        <div className="max-w-[80%] rounded-2xl rounded-es-none border border-white/10 bg-ink-3 p-3 text-white">
+          <div className="mb-1 text-[11px] font-bold text-violet">{t('project.designerName')}</div>
           {msg.text ?? t(msg.key)}
         </div>
       </motion.div>
@@ -86,7 +86,7 @@ function ChatMessage({ msg }) {
   // client
   return (
     <motion.div {...anim} className="flex justify-end">
-      <div className="max-w-[80%] rounded-2xl rounded-ee-none bg-neon p-3 font-medium text-night">
+      <div className="max-w-[80%] rounded-2xl rounded-ee-none bg-violet p-3 font-medium text-ink">
         {msg.attachment ? (
           <>
             <i className="fa-solid fa-file-image me-1"></i> {t('project.attachment', { name: msg.attachment })}
@@ -129,13 +129,13 @@ function ProjectChat() {
     >
       <div className="flex items-center justify-between border-b border-white/10 p-4">
         <div className="flex items-center gap-2 text-sm font-bold text-white">
-          <i className="fa-solid fa-comments text-neon"></i>
+          <i className="fa-solid fa-comments text-violet"></i>
           {t('project.chatTitle')}
         </div>
-        <span className="flex items-center gap-1.5 text-[11px] font-bold text-neon">
+        <span className="flex items-center gap-1.5 text-[11px] font-bold text-violet">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75"></span>
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-neon"></span>
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75"></span>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-violet"></span>
           </span>
           {t('project.online')}
         </span>
@@ -153,10 +153,10 @@ function ProjectChat() {
               exit={{ opacity: 0, y: 8 }}
               className="flex items-center gap-2 text-[11px] text-mist"
             >
-              <div className="flex items-center gap-1 rounded-2xl rounded-es-none border border-white/10 bg-night-3 px-3 py-2.5">
-                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-neon"></span>
-                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-neon"></span>
-                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-neon"></span>
+              <div className="flex items-center gap-1 rounded-2xl rounded-es-none border border-white/10 bg-ink-3 px-3 py-2.5">
+                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-violet"></span>
+                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-violet"></span>
+                <span className="typing-dot h-1.5 w-1.5 rounded-full bg-violet"></span>
               </div>
               {t('project.typing')}
             </motion.div>
@@ -181,7 +181,7 @@ function ProjectChat() {
           placeholder={t('project.chatPlaceholder')}
           className="input py-2.5 text-xs"
         />
-        <motion.button whileTap={{ scale: 0.9 }} onClick={send} className="btn-neon h-10 shrink-0 px-4 text-xs" aria-label={t('common.send')}>
+        <motion.button whileTap={{ scale: 0.9 }} onClick={send} className="btn-violet h-10 shrink-0 px-4 text-xs" aria-label={t('common.send')}>
           <i className="fa-solid fa-paper-plane ltr:rotate-0 rtl:-scale-x-100"></i>
         </motion.button>
       </div>
@@ -218,11 +218,11 @@ export default function ProjectRoom() {
     <Page className="space-y-6">
       {/* Header + tracker */}
       <div className="card relative overflow-hidden p-5 sm:p-7">
-        <div className="absolute -top-24 -start-24 h-64 w-64 rounded-full bg-neon/10 blur-3xl"></div>
+        <div className="absolute -top-24 -start-24 h-64 w-64 rounded-full bg-violet/10 blur-3xl"></div>
         <div className="relative mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg border border-neon/30 bg-neon/10 px-2.5 py-1 text-xs font-bold text-neon" dir="ltr">
+              <span className="rounded-lg border border-violet/30 bg-violet/10 px-2.5 py-1 text-xs font-bold text-violet" dir="ltr">
                 #{PROJECT_ID}
               </span>
               <h2 className="text-lg font-bold text-white sm:text-xl">{title}</h2>
@@ -232,15 +232,15 @@ export default function ProjectRoom() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-night/50 px-4 py-2.5 text-xs font-bold text-white">
-            <i className="fa-solid fa-rotate-left text-neon"></i>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-ink/50 px-4 py-2.5 text-xs font-bold text-white">
+            <i className="fa-solid fa-rotate-left text-violet"></i>
             <span>{t('project.revisionsLeft')}</span>
             <div className="flex gap-1">
               {Array.from({ length: MAX_REVISIONS }).map((_, i) => (
                 <motion.span
                   key={i}
                   animate={{ scale: i < project.revisionsLeft ? 1 : 0.7, opacity: i < project.revisionsLeft ? 1 : 0.3 }}
-                  className={cx('h-2.5 w-2.5 rounded-full', i < project.revisionsLeft ? 'bg-neon shadow-neon-sm' : 'bg-white/30')}
+                  className={cx('h-2.5 w-2.5 rounded-full', i < project.revisionsLeft ? 'bg-violet shadow-violet-sm' : 'bg-white/30')}
                 />
               ))}
             </div>
@@ -265,7 +265,7 @@ export default function ProjectRoom() {
           <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 text-base font-bold text-white">
-                <i className="fa-solid fa-file-video text-neon"></i>
+                <i className="fa-solid fa-file-video text-violet"></i>
                 {t('project.draftTitle')}
               </h3>
               <AnimatePresence mode="wait">
@@ -276,7 +276,7 @@ export default function ProjectRoom() {
                   exit={{ opacity: 0, scale: 0.8 }}
                   className={cx(
                     'rounded-full border px-2.5 py-1 text-[11px] font-bold',
-                    approved ? 'border-neon/30 bg-neon/10 text-neon' : 'border-amber-400/30 bg-amber-400/10 text-amber-300'
+                    approved ? 'border-violet/30 bg-violet/10 text-violet' : 'border-amber-400/30 bg-amber-400/10 text-amber-300'
                   )}
                 >
                   {approved ? t('project.approvedBadge') : t('project.watermarked')}
@@ -284,11 +284,11 @@ export default function ProjectRoom() {
               </AnimatePresence>
             </div>
 
-            <div className="relative flex h-64 select-none flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-night-4 via-night-3 to-electric/50 p-6 text-center text-white sm:h-80">
+            <div className="relative flex h-64 select-none flex-col items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-ink-4 via-ink-3 to-violet-pink/50 p-6 text-center text-white sm:h-80">
               <div className="bg-grid absolute inset-0 opacity-40"></div>
-              {!approved && <div className="absolute inset-x-0 h-16 animate-scan bg-gradient-to-b from-transparent via-neon/15 to-transparent"></div>}
+              {!approved && <div className="absolute inset-x-0 h-16 animate-scan bg-gradient-to-b from-transparent via-violet/15 to-transparent"></div>}
               <motion.span whileHover={{ scale: 1.1 }} className="relative mb-4 grid h-16 w-16 place-items-center rounded-full bg-white/10 backdrop-blur">
-                <span className="absolute inset-0 animate-ping rounded-full bg-neon/25"></span>
+                <span className="absolute inset-0 animate-ping rounded-full bg-violet/25"></span>
                 <i className="fa-solid fa-play relative text-2xl text-white"></i>
               </motion.span>
               <div className="relative text-lg font-bold">{t('project.previewTitle')}</div>
@@ -333,7 +333,7 @@ export default function ProjectRoom() {
                     <button onClick={() => setRevisionOpen(false)} className="rounded-xl px-3 py-2 text-xs font-bold text-mist hover:bg-white/5">
                       {t('common.cancel')}
                     </button>
-                    <button onClick={sendRevision} className="btn bg-amber-400 px-4 py-2 text-xs text-night hover:bg-amber-300">
+                    <button onClick={sendRevision} className="btn bg-amber-400 px-4 py-2 text-xs text-ink hover:bg-amber-300">
                       {t('project.sendRevision')}
                     </button>
                   </div>
@@ -350,7 +350,7 @@ export default function ProjectRoom() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   onClick={() => showToast(t('project.downloadStarted'), 'success')}
-                  className="btn-neon flex-1 px-4 py-3.5 text-sm"
+                  className="btn-violet flex-1 px-4 py-3.5 text-sm"
                 >
                   <i className="fa-solid fa-cloud-arrow-down"></i>
                   {t('project.download')}
@@ -364,7 +364,7 @@ export default function ProjectRoom() {
                       setRevisionOpen(false);
                       approveDraft();
                     }}
-                    className="btn-neon flex-1 px-4 py-3.5 text-sm"
+                    className="btn-violet flex-1 px-4 py-3.5 text-sm"
                   >
                     <i className="fa-solid fa-check-double"></i>
                     {t('project.approve')}

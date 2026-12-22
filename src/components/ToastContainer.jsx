@@ -21,12 +21,12 @@ export default function ToastContainer() {
               transition={{ type: 'spring', stiffness: 380, damping: 28 }}
               onClick={() => dismissToast(toast.id)}
               role="status"
-              className="relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-night-3/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur"
+              className="relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-ink-3/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur"
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${
-                    success ? 'bg-neon text-night shadow-neon-sm' : 'bg-electric/20 text-electric-light'
+                    success ? 'bg-violet text-ink shadow-violet-sm' : 'bg-violet-pink/20 text-violet-light'
                   }`}
                 >
                   <i className={`fa-solid ${success ? 'fa-check' : 'fa-circle-info'}`}></i>
@@ -34,7 +34,7 @@ export default function ToastContainer() {
                 <span className="font-medium leading-snug">{toast.message}</span>
               </div>
               <motion.span
-                className={`absolute bottom-0 start-0 h-0.5 w-full ${success ? 'bg-neon' : 'bg-electric'} ${
+                className={`absolute bottom-0 start-0 h-0.5 w-full ${success ? 'bg-violet' : 'bg-violet-pink'} ${
                   isRTL ? 'origin-right' : 'origin-left'
                 }`}
                 initial={{ scaleX: 1 }}

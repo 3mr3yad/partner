@@ -4,28 +4,19 @@ import { useI18n } from '../i18n/I18nProvider';
 import { cx, fmt } from '../lib/format';
 import { EASE, fadeUp, inView, stagger } from '../lib/motion';
 
-/* ---------- Brand mark: lit square with a neon "²" ---------- */
-export function Logo({ compact = false }) {
+/* ---------- Brand logo ---------- */
+// Full logo, dark-mode version from the identity kit (Identity/Logo/Full Logo), exported at 3x.
+export function Logo({ className }) {
   const { t } = useI18n();
   return (
-    <div className="group flex items-center gap-3">
-      <div className="relative grid h-11 w-11 place-items-center rounded-2xl border border-neon/40 bg-gradient-to-br from-night-3 to-night shadow-neon-sm transition-transform duration-500 group-hover:rotate-[8deg]">
-        <i className="fa-solid fa-lightbulb text-lg text-white transition-colors duration-300 group-hover:text-neon"></i>
-        <span className="absolute -top-1.5 -end-1.5 grid h-5 w-5 place-items-center rounded-md bg-neon text-[11px] font-bold text-night shadow-neon-sm animate-flicker">
-          2
-        </span>
-      </div>
-      {!compact && (
-        <div>
-          <div className="text-xl font-bold leading-none tracking-tight text-white">
-            <span dir="ltr">
-              idea<sup className="ms-0.5 text-sm text-neon text-glow">2</sup>
-            </span>
-          </div>
-          <div className="mt-1 text-[11px] text-mist">{t('brand.tagline')}</div>
-        </div>
-      )}
-    </div>
+    <img
+      src="/brand/logo.png"
+      alt={t('brand.name')}
+      width="403"
+      height="144"
+      className={cx('h-11 w-auto select-none transition-transform duration-300 hover:scale-[1.03] sm:h-12', className)}
+      draggable="false"
+    />
   );
 }
 
@@ -55,7 +46,7 @@ export function SectionHeading({ kicker, title, sub, center = false, action }) {
       <div className={cx('max-w-2xl', center && 'mx-auto')}>
         {kicker && (
           <motion.span variants={fadeUp} className="kicker">
-            <span className="h-1.5 w-1.5 rounded-full bg-neon shadow-neon-sm"></span>
+            <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-violet-sm"></span>
             {kicker}
           </motion.span>
         )}
@@ -73,7 +64,7 @@ export function SectionHeading({ kicker, title, sub, center = false, action }) {
   );
 }
 
-/* ---------- Card with mouse-follow neon glow + lift ---------- */
+/* ---------- Card with mouse-follow brand glow + lift ---------- */
 export function SpotlightCard({ children, className, lift = true, ...props }) {
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -137,7 +128,7 @@ export function Modal({ open, onClose, children, className }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-night/70 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -152,11 +143,11 @@ export function Modal({ open, onClose, children, className }) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             className={cx(
-              'relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-night-2 p-6 shadow-2xl',
+              'relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-ink-2 p-6 shadow-2xl',
               className
             )}
           >
-            <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-48 rounded-full bg-neon/20 blur-3xl"></div>
+            <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-48 rounded-full bg-violet/20 blur-3xl"></div>
             <div className="relative">{children}</div>
           </motion.div>
         </motion.div>
@@ -172,13 +163,13 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-right bg-gradient-to-l from-neon via-cyan-300 to-electric ltr:origin-left ltr:bg-gradient-to-r"
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-right bg-gradient-to-l from-violet-deep via-violet to-violet-pink ltr:origin-left ltr:bg-gradient-to-r"
     />
   );
 }
 
 /* ---------- Confetti burst (fires when `trigger` increments) ---------- */
-const CONFETTI_COLORS = ['#39FF88', '#8BFFBE', '#3D7BFF', '#22E1FF', '#FFFFFF'];
+const CONFETTI_COLORS = ['#B651FC', '#D27AFC', '#7E1CFC', '#EB87FC', '#FFFFFF'];
 export function Confetti({ trigger }) {
   const reduce = useReducedMotion();
   const [burst, setBurst] = useState(null);

@@ -17,7 +17,7 @@ export default function RatingModal() {
           initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.15 }}
-          className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-neon text-2xl text-night shadow-neon"
+          className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-violet text-2xl text-ink shadow-violet"
         >
           <i className="fa-solid fa-award"></i>
         </motion.div>
@@ -35,13 +35,13 @@ export default function RatingModal() {
               whileTap={{ scale: 0.85 }}
               animate={n <= shown ? { scale: [1, 1.2, 1] } : { scale: 1 }}
               transition={{ duration: 0.25 }}
-              className={n <= shown ? 'text-neon drop-shadow-[0_0_10px_rgba(57,255,136,.7)]' : 'text-white/15'}
+              className={n <= shown ? 'text-violet drop-shadow-[0_0_10px_rgba(182,81,252,.7)]' : 'text-white/15'}
             >
               <i className="fa-solid fa-star"></i>
             </motion.button>
           ))}
         </div>
-        <button onClick={closeRatingModal} className="btn-neon w-full py-3 text-sm">
+        <button onClick={closeRatingModal} className="btn-violet w-full py-3 text-sm">
           {t('project.ratingSubmit')}
         </button>
       </div>

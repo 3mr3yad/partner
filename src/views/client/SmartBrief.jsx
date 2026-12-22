@@ -49,7 +49,7 @@ function OptionCard({ selected, onSelect, children, className, type = 'radio' })
       whileTap={{ scale: 0.98 }}
       className={cx(
         'relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 transition-all duration-300',
-        selected ? 'border-neon bg-neon/[0.07] shadow-neon-sm' : 'border-white/10 bg-white/[0.03] hover:border-white/25',
+        selected ? 'border-violet bg-violet/[0.07] shadow-violet-sm' : 'border-white/10 bg-white/[0.03] hover:border-white/25',
         className
       )}
     >
@@ -59,10 +59,10 @@ function OptionCard({ selected, onSelect, children, className, type = 'radio' })
         className={cx(
           'grid h-5 w-5 shrink-0 place-items-center border-2 transition-all duration-300',
           type === 'radio' ? 'rounded-full' : 'rounded-md',
-          selected ? 'border-neon bg-neon' : 'border-white/25'
+          selected ? 'border-violet bg-violet' : 'border-white/25'
         )}
       >
-        {selected && <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }} className="fa-solid fa-check text-[9px] text-night" />}
+        {selected && <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }} className="fa-solid fa-check text-[9px] text-ink" />}
       </span>
     </motion.label>
   );
@@ -88,13 +88,13 @@ function StepBasics() {
                 whileTap={{ scale: 0.96 }}
                 className={cx(
                   'relative flex flex-col items-center gap-2.5 rounded-2xl border p-4 text-xs font-bold transition-colors duration-300',
-                  selected ? 'border-neon bg-neon/[0.08] text-white shadow-neon-sm' : 'border-white/10 bg-white/[0.03] text-mist hover:border-white/25'
+                  selected ? 'border-violet bg-violet/[0.08] text-white shadow-violet-sm' : 'border-white/10 bg-white/[0.03] text-mist hover:border-white/25'
                 )}
               >
                 <span
                   className={cx(
                     'grid h-11 w-11 place-items-center rounded-xl text-base transition-all duration-300',
-                    selected ? `bg-gradient-to-br ${svc.tint} text-night` : 'bg-white/5 text-mist'
+                    selected ? `bg-gradient-to-br ${svc.tint} text-ink` : 'bg-white/5 text-mist'
                   )}
                 >
                   <i className={`fa-solid ${svc.icon}`}></i>
@@ -103,7 +103,7 @@ function StepBasics() {
                 {selected && (
                   <motion.span
                     layoutId="svc-check"
-                    className="absolute -top-2 -end-2 grid h-6 w-6 place-items-center rounded-full bg-neon text-[10px] text-night shadow-neon-sm"
+                    className="absolute -top-2 -end-2 grid h-6 w-6 place-items-center rounded-full bg-violet text-[10px] text-ink shadow-violet-sm"
                   >
                     <i className="fa-solid fa-check"></i>
                   </motion.span>
@@ -238,11 +238,11 @@ function VoiceRecorder() {
   const recording = status === 'recording';
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-neon/20 bg-gradient-to-br from-neon/[0.07] to-electric/[0.07] p-5">
+    <div className="relative overflow-hidden rounded-3xl border border-violet/20 bg-gradient-to-br from-violet/[0.07] to-violet-pink/[0.07] p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <i className="fa-solid fa-microphone text-neon"></i>
+            <i className="fa-solid fa-microphone text-violet"></i>
             {t('brief.voice.title')}
           </div>
           <p className="mt-1 text-xs text-mist">{t('brief.voice.sub')}</p>
@@ -251,7 +251,7 @@ function VoiceRecorder() {
           type="button"
           onClick={toggleVoiceRecording}
           whileTap={{ scale: 0.94 }}
-          className={cx('btn relative px-5 py-3 text-xs', recording ? 'bg-rose-500 text-white' : 'bg-neon text-night shadow-neon-sm')}
+          className={cx('btn relative px-5 py-3 text-xs', recording ? 'bg-rose-500 text-white' : 'bg-violet text-ink shadow-violet-sm')}
         >
           {recording && <span className="absolute inset-0 animate-ping rounded-2xl bg-rose-500/40"></span>}
           <i className={`fa-solid ${recording ? 'fa-stop' : 'fa-microphone'} relative`}></i>
@@ -270,13 +270,13 @@ function VoiceRecorder() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-rose-400/30 bg-night/60 p-3">
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-rose-400/30 bg-ink/60 p-3">
               <div className="flex items-center gap-3">
                 <span className="h-3 w-3 animate-pulse rounded-full bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,.8)]"></span>
                 <span className="text-xs font-bold text-rose-300">{t('brief.voice.recording')}</span>
                 <div className="flex h-6 items-center gap-1">
                   {Array.from({ length: 7 }).map((_, i) => (
-                    <span key={i} className="wave-bar w-1 rounded-full bg-neon shadow-neon-sm"></span>
+                    <span key={i} className="wave-bar w-1 rounded-full bg-violet shadow-violet-sm"></span>
                   ))}
                 </div>
               </div>
@@ -295,13 +295,13 @@ function VoiceRecorder() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-neon/30 bg-night/60 p-3">
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-violet/30 bg-ink/60 p-3">
               <div className="flex items-center gap-3">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.9 }}
                   onClick={() => showToast(t('brief.voice.playing'), 'info')}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-neon text-xs text-night shadow-neon-sm"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-violet text-xs text-ink shadow-violet-sm"
                 >
                   <i className="fa-solid fa-play"></i>
                 </motion.button>
@@ -344,7 +344,7 @@ function StepMood() {
                 whileTap={{ scale: 0.96 }}
                 className={cx(
                   'group relative rounded-2xl border-2 p-2.5 text-start transition-colors duration-300',
-                  selected ? 'border-neon bg-neon/[0.06] shadow-neon-sm' : 'border-white/10 hover:border-white/25'
+                  selected ? 'border-violet bg-violet/[0.06] shadow-violet-sm' : 'border-white/10 hover:border-white/25'
                 )}
               >
                 <div
@@ -360,7 +360,7 @@ function StepMood() {
                       animate={{ scale: 1, rotate: 0 }}
                       exit={{ scale: 0 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="absolute -top-2 -end-2 grid h-7 w-7 place-items-center rounded-full bg-neon text-xs text-night shadow-neon"
+                      className="absolute -top-2 -end-2 grid h-7 w-7 place-items-center rounded-full bg-violet text-xs text-ink shadow-violet"
                     >
                       <i className="fa-solid fa-check"></i>
                     </motion.span>
@@ -419,7 +419,7 @@ function StepCheckout() {
               <OptionCard key={v} selected={brief.delivery === v} onSelect={() => patchBrief({ delivery: v })}>
                 <div className="flex flex-1 items-center justify-between gap-2">
                   <span className="text-xs font-bold text-white">{t(`brief.delivery.${v}`)}</span>
-                  <span className={cx('text-xs font-bold', v === 'normal' ? 'text-neon' : 'text-white')}>
+                  <span className={cx('text-xs font-bold', v === 'normal' ? 'text-violet' : 'text-white')}>
                     {v === 'normal' ? t('brief.included') : `+${money(EXPRESS_FEE)}`}
                   </span>
                 </div>
@@ -448,12 +448,12 @@ function StepCheckout() {
           {PAYMENT_METHODS.map((p) => (
             <OptionCard key={p.id} selected={brief.payment === p.id} onSelect={() => patchBrief({ payment: p.id })}>
               <div className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-neon">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-violet">
                   <i className={`fa-solid ${p.icon}`}></i>
                 </span>
                 <div>
                   <div className="text-xs font-bold text-white">{t(`brief.payments.${p.id}.title`)}</div>
-                  <div className={cx('text-[10px]', p.highlight ? 'font-semibold text-neon' : 'text-mist')}>
+                  <div className={cx('text-[10px]', p.highlight ? 'font-semibold text-violet' : 'text-mist')}>
                     {t(`brief.payments.${p.id}.sub`)}
                   </div>
                 </div>
@@ -464,7 +464,7 @@ function StepCheckout() {
       </div>
 
       {/* Order summary */}
-      <div className="space-y-2.5 rounded-3xl border border-white/10 bg-night/50 p-5">
+      <div className="space-y-2.5 rounded-3xl border border-white/10 bg-ink/50 p-5">
         <div className="flex justify-between text-xs text-mist">
           <span>{brief.packageId ? t(`packages.${brief.packageId}.name`) : t('brief.selectedService')}</span>
           <span className="font-bold text-white">{money(brief.basePrice)}</span>
@@ -475,7 +475,7 @@ function StepCheckout() {
         </AnimatePresence>
         <div className="flex items-center justify-between border-t border-white/10 pt-3">
           <span className="font-bold text-white">{t('brief.total')}</span>
-          <span className="text-2xl font-bold text-neon text-glow">
+          <span className="text-2xl font-bold text-violet text-glow">
             {lang === 'en' && `${currency} `}
             <CountUp value={checkout.total} duration={0.6} format={fmt} />
             {lang === 'ar' && ` ${currency}`}
@@ -483,10 +483,10 @@ function StepCheckout() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 rounded-2xl border border-neon/25 bg-neon/[0.06] p-4 text-xs leading-relaxed text-white/90">
-        <i className="fa-solid fa-shield-halved mt-0.5 text-lg text-neon"></i>
+      <div className="flex items-start gap-3 rounded-2xl border border-violet/25 bg-violet/[0.06] p-4 text-xs leading-relaxed text-white/90">
+        <i className="fa-solid fa-shield-halved mt-0.5 text-lg text-violet"></i>
         <span>
-          <strong className="text-neon">{t('brief.escrowTitle')}</strong> {t('brief.escrowText')}
+          <strong className="text-violet">{t('brief.escrowTitle')}</strong> {t('brief.escrowText')}
         </span>
       </div>
     </div>
@@ -500,7 +500,7 @@ function Stepper({ step }) {
     <div className="relative grid grid-cols-4">
       <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-white/10"></div>
       <motion.div
-        className="absolute inset-x-[12.5%] top-5 h-1 origin-right rounded-full bg-gradient-to-l from-neon to-electric shadow-neon-sm ltr:origin-left ltr:bg-gradient-to-r"
+        className="absolute inset-x-[12.5%] top-5 h-1 origin-right rounded-full bg-gradient-to-l from-violet to-violet-pink shadow-violet-sm ltr:origin-left ltr:bg-gradient-to-r"
         animate={{ scaleX: (step - 1) / 3 }}
         transition={{ duration: 0.6, ease: EASE }}
       />
@@ -515,9 +515,9 @@ function Stepper({ step }) {
               transition={{ type: 'spring', stiffness: 300, damping: 18 }}
               className={cx(
                 'grid h-11 w-11 place-items-center rounded-2xl text-sm font-bold transition-colors duration-300',
-                done && 'bg-neon text-night',
-                current && 'bg-neon text-night shadow-neon ring-4 ring-neon/20',
-                !done && !current && 'border border-white/15 bg-night-3 text-mist'
+                done && 'bg-violet text-ink',
+                current && 'bg-violet text-ink shadow-violet ring-4 ring-violet/20',
+                !done && !current && 'border border-white/15 bg-ink-3 text-mist'
               )}
             >
               {done ? <i className="fa-solid fa-check"></i> : n}
@@ -556,8 +556,8 @@ export default function SmartBrief() {
     <Page className="mx-auto max-w-3xl">
       <div className="card overflow-hidden">
         {/* Header */}
-        <div className="relative overflow-hidden border-b border-white/10 bg-night-3/60 p-6 sm:p-8">
-          <div className="absolute -top-20 -end-20 h-56 w-56 animate-blob rounded-full bg-neon/15 blur-3xl"></div>
+        <div className="relative overflow-hidden border-b border-white/10 bg-ink-3/60 p-6 sm:p-8">
+          <div className="absolute -top-20 -end-20 h-56 w-56 animate-blob rounded-full bg-violet/15 blur-3xl"></div>
           <div className="relative mb-7 flex flex-wrap items-start justify-between gap-3">
             <div>
               <span className="kicker">
@@ -582,7 +582,7 @@ export default function SmartBrief() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  className="rounded-full bg-neon px-3 py-1.5 text-xs font-bold text-night shadow-neon-sm"
+                  className="rounded-full bg-violet px-3 py-1.5 text-xs font-bold text-ink shadow-violet-sm"
                 >
                   {t(`packages.${brief.packageId}.name`)} — {money(brief.basePrice)}
                 </motion.span>
@@ -624,7 +624,7 @@ export default function SmartBrief() {
                 type="button"
                 whileHover={{ scale: 1.03 }}
                 onClick={() => changeBriefStep(1)}
-                className="btn-neon group px-6 py-3 text-sm"
+                className="btn-violet group px-6 py-3 text-sm"
               >
                 {t('common.next')}
                 <ForwardArrow className="text-xs transition-transform duration-300 group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
@@ -636,7 +636,7 @@ export default function SmartBrief() {
                 initial={{ scale: 0.9 }}
                 animate={{ scale: 1 }}
                 whileHover={{ scale: 1.03 }}
-                className="btn-neon px-6 py-3.5 text-sm shadow-neon"
+                className="btn-violet px-6 py-3.5 text-sm shadow-violet"
               >
                 <i className="fa-solid fa-circle-check"></i>
                 {t('brief.submit')}

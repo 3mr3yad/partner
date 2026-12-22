@@ -4,34 +4,34 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Readex Pro covers both Arabic and Latin with the same geometric feel.
-        sans: ['"Readex Pro"', 'system-ui', 'sans-serif'],
+        // Gilroy is the brand face (Latin only); Arabic glyphs fall through to Readex Pro.
+        sans: ['Gilroy', '"Readex Pro"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Dark-blue surfaces, from page background up to raised elements
-        night: {
-          DEFAULT: '#050A1F',
-          2: '#0A1330',
-          3: '#0F1C45',
-          4: '#18295C',
+        /*
+         * Idea Square identity. The violet scale is sampled from the logo gradient
+         * (Identity/Logo: #7E1CFC -> #B651FC -> #EB87FC) and ink-2 is the wordmark purple (#160139).
+         * The other ink steps are the dark surfaces of the approved website design.
+         */
+        ink: {
+          DEFAULT: '#10012A', // page background
+          2: '#160139', // brand deep purple: raised surfaces, inputs
+          3: '#1C0436', // card surface
+          4: '#280853', // dividers / raised
+          glow: '#33026F', // background bloom
         },
-        // Neon green, the brand accent
-        neon: {
-          DEFAULT: '#39FF88',
-          light: '#8BFFBE',
-          dark: '#16D96A',
+        violet: {
+          DEFAULT: '#B651FC', // logo gradient middle
+          light: '#D27AFC', // highlights, primary button start
+          deep: '#7E1CFC', // logo gradient start
+          pink: '#EB87FC', // logo gradient end
         },
-        // Electric blue, the secondary accent used in gradients
-        electric: {
-          DEFAULT: '#3D7BFF',
-          light: '#7AA5FF',
-        },
-        mist: '#9AA6C8', // muted text on dark
+        mist: '#B8A9D9', // muted text on dark (lavender grey)
       },
       boxShadow: {
-        neon: '0 0 0 1px rgba(57,255,136,.35), 0 10px 40px -8px rgba(57,255,136,.45)',
-        'neon-sm': '0 0 20px -4px rgba(57,255,136,.55)',
-        blue: '0 10px 40px -10px rgba(61,123,255,.55)',
+        violet: '0 12px 40px -10px rgba(182,81,252,.65)',
+        'violet-sm': '0 0 20px -4px rgba(182,81,252,.6)',
+        pink: '0 10px 40px -10px rgba(235,135,252,.55)',
         card: '0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -24px rgba(0,0,0,.8)',
       },
       keyframes: {

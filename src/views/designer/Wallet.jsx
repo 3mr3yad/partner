@@ -27,10 +27,10 @@ export default function Wallet() {
     return t(`designer.tx.${tx.kind}`, { method: t(`designer.methodShort.${tx.method}`) });
   };
   const amountClass = (tx) =>
-    tx.amount < 0 ? 'text-white/80' : tx.status === 'escrow' ? 'text-amber-300' : 'text-neon';
+    tx.amount < 0 ? 'text-white/80' : tx.status === 'escrow' ? 'text-amber-300' : 'text-violet';
 
   const action = (
-    <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} onClick={() => setWithdrawOpen(true)} className="btn-neon px-5 py-3 text-sm">
+    <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} onClick={() => setWithdrawOpen(true)} className="btn-violet px-5 py-3 text-sm">
       <i className="fa-solid fa-money-bill-transfer"></i>
       {t('designer.withdraw')}
     </motion.button>
@@ -56,11 +56,11 @@ export default function Wallet() {
         </motion.div>
 
         <motion.div variants={fadeUp}>
-          <div className="relative h-full overflow-hidden rounded-3xl border border-neon/40 bg-gradient-to-br from-night-3 to-night-2 p-6 shadow-neon">
-            <div className="absolute -top-16 -end-16 h-40 w-40 animate-blob rounded-full bg-neon/25 blur-3xl"></div>
-            <div className="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_40%,rgba(57,255,136,.08)_50%,transparent_60%)] bg-[length:200%_100%]"></div>
-            <div className="relative flex items-center gap-2 text-xs font-bold text-neon">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-neon text-night">
+          <div className="relative h-full overflow-hidden rounded-3xl border border-violet/40 bg-gradient-to-br from-ink-3 to-ink-2 p-6 shadow-violet">
+            <div className="absolute -top-16 -end-16 h-40 w-40 animate-blob rounded-full bg-violet/25 blur-3xl"></div>
+            <div className="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_40%,rgba(182,81,252,.08)_50%,transparent_60%)] bg-[length:200%_100%]"></div>
+            <div className="relative flex items-center gap-2 text-xs font-bold text-violet">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-violet text-ink">
                 <i className="fa-solid fa-wallet"></i>
               </span>
               {t('designer.available')}
@@ -74,7 +74,7 @@ export default function Wallet() {
         <motion.div variants={fadeUp}>
           <SpotlightCard className="card h-full p-6">
             <div className="flex items-center gap-2 text-xs font-bold text-mist">
-              <span className="grid h-8 w-8 place-items-center rounded-xl bg-electric/15 text-electric-light">
+              <span className="grid h-8 w-8 place-items-center rounded-xl bg-violet-pink/15 text-violet-light">
                 <i className="fa-solid fa-chart-line"></i>
               </span>
               {t('designer.total')}
@@ -88,7 +88,7 @@ export default function Wallet() {
 
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card overflow-hidden">
         <div className="flex items-center gap-2 border-b border-white/10 p-5 text-sm font-bold text-white">
-          <i className="fa-solid fa-receipt text-neon"></i>
+          <i className="fa-solid fa-receipt text-violet"></i>
           {t('designer.txTitle')}
         </div>
         <div className="overflow-x-auto">
@@ -108,8 +108,8 @@ export default function Wallet() {
                   <motion.tr
                     key={tx.id}
                     layout
-                    initial={{ opacity: 0, backgroundColor: 'rgba(57,255,136,0.15)' }}
-                    animate={{ opacity: 1, backgroundColor: 'rgba(57,255,136,0)' }}
+                    initial={{ opacity: 0, backgroundColor: 'rgba(182,81,252,0.15)' }}
+                    animate={{ opacity: 1, backgroundColor: 'rgba(182,81,252,0)' }}
                     transition={{ duration: 1.2 }}
                     className="transition-colors hover:bg-white/[0.03]"
                   >
