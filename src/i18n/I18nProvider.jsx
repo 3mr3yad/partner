@@ -7,16 +7,9 @@ import { SITE_URL } from '../data/content';
 
 export const LANGS = ['ar', 'en'];
 const DICTS = { ar, en };
-const STORAGE_KEY = 'idea2-lang';
-
+/** The site opens in English; Arabic is one click away on the language switch (/ar/...). */
 export function preferredLang() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (LANGS.includes(saved)) return saved;
-  } catch {
-    /* storage unavailable */
-  }
-  return (navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ar';
+  return 'en';
 }
 
 const I18nContext = createContext(null);
@@ -50,11 +43,6 @@ export function I18nProvider({ children }) {
     setMeta('meta[property="og:title"]', 'content', m.meta.title);
     setMeta('meta[property="og:description"]', 'content', m.meta.description);
     setMeta('link[rel="canonical"]', 'href', `${SITE_URL}/${lang}${route === '/' ? '' : route}`);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* ignore */
-    }
   }, [lang, dir, m, route]);
 
   const t = useCallback(

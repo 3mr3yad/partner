@@ -17,7 +17,7 @@ import JobBoard from './views/designer/JobBoard';
 import Wallet from './views/designer/Wallet';
 import Onboarding from './views/designer/Onboarding';
 
-/** "/" and unknown languages redirect to the visitor's preferred language. */
+/** "/" and unknown languages redirect to English. */
 function LangGate({ children }) {
   const { lang } = useParams();
   if (!LANGS.includes(lang)) return <Navigate to={`/${preferredLang()}`} replace />;
