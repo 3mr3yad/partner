@@ -3,3 +3,6 @@ dist
 .wrangler
 .dev.vars
 *.log
+
+# Brand source files (kept locally, not in the repo)
+Identity-*/
