@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Header from './components/Header';
@@ -11,11 +11,27 @@ import { LANGS, preferredLang, useI18n } from './i18n/I18nProvider';
 import { useAppStore } from './store/AppStore';
 import { smoothScrollTo, startSmoothScroll, stopSmoothScroll } from './lib/smoothScroll';
 import ClientHome from './views/client/ClientHome';
-import SmartBrief from './views/client/SmartBrief';
-import ProjectRoom from './views/client/ProjectRoom';
-import JobBoard from './views/designer/JobBoard';
-import Wallet from './views/designer/Wallet';
-import Onboarding from './views/designer/Onboarding';
+
+// The home page ships in the main bundle; every other page is its own chunk, fetched in the
+// background once the home page is up so that opening one is still instant.
+const pages = {
+  brief: () => import('./views/client/SmartBrief'),
+  project: () => import('./views/client/ProjectRoom'),
+  jobs: () => import('./views/designer/JobBoard'),
+  wallet: () => import('./views/designer/Wallet'),
+  join: () => import('./views/designer/Onboarding'),
+};
+const SmartBrief = lazy(pages.brief);
+const ProjectRoom = lazy(pages.project);
+const JobBoard = lazy(pages.jobs);
+const Wallet = lazy(pages.wallet);
+const Onboarding = lazy(pages.join);
+
+function prefetchPages() {
+  const run = () => Object.values(pages).forEach((load) => load().catch(() => {}));
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 2500);
+}
 
 /** "/" and unknown languages redirect to English. */
 function LangGate({ children }) {
@@ -24,7 +40,11 @@ function LangGate({ children }) {
   return children;
 }
 
-const gate = (el) => <LangGate>{el}</LangGate>;
+const gate = (el) => (
+  <LangGate>
+    <Suspense fallback={<div className="min-h-[70vh]" />}>{el}</Suspense>
+  </LangGate>
+);
 
 export default function App() {
   const location = useLocation();
@@ -33,7 +53,13 @@ export default function App() {
 
   useEffect(() => {
     startSmoothScroll();
-    return stopSmoothScroll;
+    // Tell the preloader in index.html that the app has painted.
+    requestAnimationFrame(() => window.__ideaReady?.());
+    const t = setTimeout(prefetchPages, 1500);
+    return () => {
+      clearTimeout(t);
+      stopSmoothScroll();
+    };
   }, []);
 
   useEffect(() => {

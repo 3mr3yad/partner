@@ -22,18 +22,18 @@ import { EASE } from '../../../lib/motion';
  *  - The scroll story (desktop): `story.explode` (0..1) splits the mark into four labelled groups,
  *    and the cards follow `story.stage` / `story.meter`. While the story is active the loop holds.
  *
- * The render (public/brand/hero-mark.jpg, 845x605) has the two status cards baked in. The live
+ * The render (public/brand/hero-mark.webp, 845x605) has the two status cards baked in. The live
  * cards are sized in cqw of the art box so they cover the baked ones exactly at any width
  * (1cqw = 8.45px of the source), and use physical left/top because the image isn't mirrored in RTL.
  * On small screens the cards grow by --card-k (CSS `scale`, so it composes with Framer's transform)
  * from their outer corner, which keeps them readable and still covering the baked ones.
  * TODO(brand): replace with a clean transparent render from the identity kit.
  */
-const ART_SRC = '/brand/hero-mark.jpg';
+const ART_SRC = '/brand/hero-mark.webp';
 const ART_W = 845;
 const ART_H = 605;
 const ART_CARD =
-  'absolute z-30 flex items-center border border-white/25 bg-ink-3/95 shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] backdrop-blur-md';
+  'absolute z-30 flex items-center border border-white/25 bg-ink-3/95 shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)]';
 
 const COLS = 7; // 7x5 keeps each piece close to a true square (120.7 x 121px of the source)
 const ROWS = 5;
@@ -225,7 +225,7 @@ function Piece({ piece, target, transition, px, py, hover, explode }) {
         }}
       >
         <motion.span
-          className="absolute inset-0 bg-[radial-gradient(circle,rgba(222,120,255,.9),transparent_70%)] mix-blend-screen"
+          className="absolute inset-0 bg-[radial-gradient(circle,rgba(222,120,255,.75),transparent_70%)]"
           style={{ opacity: glow }}
         />
         <motion.span
@@ -257,7 +257,7 @@ function GroupLabel({ group, explode }) {
   return (
     <motion.span
       style={{ left, top, opacity, scale }}
-      className="absolute z-30 flex items-center gap-[0.9cqw] whitespace-nowrap rounded-full border border-violet-light/60 bg-ink-3/90 px-[1.6cqw] py-[0.8cqw] text-[1.75cqw] font-semibold text-white shadow-violet backdrop-blur"
+      className="absolute z-30 flex items-center gap-[0.9cqw] whitespace-nowrap rounded-full border border-violet-light/60 bg-ink-3/95 px-[1.6cqw] py-[0.8cqw] text-[1.75cqw] font-semibold text-white shadow-violet"
     >
       <i className={cx('fa-solid text-violet-light', group.icon)}></i>
       {t(`home.hero.groups.${group.id}`)}
@@ -414,7 +414,7 @@ function Shine() {
   return (
     <div className="hero-art-mask pointer-events-none absolute inset-0 z-20 overflow-hidden">
       <motion.div
-        className="absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent mix-blend-overlay"
+        className="absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
         initial={{ left: '-40%' }}
         animate={{ left: '120%' }}
         transition={{ duration: 1.1, ease: 'easeInOut' }}
@@ -437,7 +437,7 @@ function TapHint({ ready }) {
       initial={{ opacity: 0, y: 8, scale: 0.9 }}
       animate={{ opacity: ready ? 1 : 0.6, y: 0, scale: ready ? 1 : 0.96 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20, opacity: { duration: 0.4 } }}
-      className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-30 flex -translate-x-1/2 sm:bottom-[1.5cqw] sm:left-[38%] sm:top-auto items-center gap-2 whitespace-nowrap rounded-full border border-violet-light/50 bg-ink-3/85 py-1.5 pe-4 ps-1.5 text-xs font-semibold text-white shadow-violet backdrop-blur-md sm:text-sm"
+      className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-30 flex -translate-x-1/2 sm:bottom-[1.5cqw] sm:left-[38%] sm:top-auto items-center gap-2 whitespace-nowrap rounded-full border border-violet-light/50 bg-ink-3/95 py-1.5 pe-4 ps-1.5 text-xs font-semibold text-white shadow-violet sm:text-sm"
     >
       <span className="relative grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-violet-light to-violet sm:h-8 sm:w-8">
         <span className="absolute inset-0 animate-ping rounded-full bg-violet-light/50 [animation-duration:1.8s]"></span>
@@ -573,7 +573,7 @@ export default function HeroArt({ story = null }) {
     >
       <motion.div style={{ rotateX, rotateY, x: story?.drift }}>
         <motion.div
-          className="relative [container-type:inline-size]"
+          className="relative will-change-transform [container-type:inline-size]"
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         >
@@ -616,7 +616,7 @@ export default function HeroArt({ story = null }) {
               <>
                 {/* Breathing aura behind the mark */}
                 <motion.div
-                  className="pointer-events-none absolute inset-[18%] z-20 rounded-full bg-violet/40 mix-blend-screen blur-3xl"
+                  className="pointer-events-none absolute inset-[6%] z-20 rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,.45),rgba(182,81,252,.12)_55%,transparent)] will-change-[opacity]"
                   animate={{ opacity: phase === 'hold' ? [0.1, 0.35, 0.1] : 0.05 }}
                   transition={phase === 'hold' ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }}
                 />

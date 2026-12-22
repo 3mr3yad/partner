@@ -47,7 +47,7 @@ export default function Onboarding() {
             exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
             className="card relative overflow-hidden p-6 sm:p-9"
           >
-            <div className="absolute -top-24 -end-24 h-64 w-64 animate-blob rounded-full bg-violet/15 blur-3xl"></div>
+            <div className="absolute -top-24 -end-24 h-64 w-64 animate-blob rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.15),rgba(182,81,252,0.075)_45%,transparent)]"></div>
             <motion.div variants={stagger(0.07)} initial="hidden" animate="show" className="relative">
               <motion.span variants={fadeUp} className="kicker">
                 <i className="fa-solid fa-crown"></i> {t('designer.joinBadge')}
@@ -112,7 +112,7 @@ export default function Onboarding() {
             transition={{ type: 'spring', stiffness: 240, damping: 20 }}
             className="card relative space-y-4 overflow-hidden border-violet/30 p-10 text-center"
           >
-            <div className="absolute -top-24 start-0 end-0 mx-auto h-56 w-56 rounded-full bg-violet/20 blur-3xl"></div>
+            <div className="absolute -top-24 start-0 end-0 mx-auto h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.2),rgba(182,81,252,0.1)_45%,transparent)]"></div>
             <div className="relative mx-auto grid w-fit place-items-center">
               <AnimatedCheck />
             </div>

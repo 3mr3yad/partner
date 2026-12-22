@@ -21,7 +21,7 @@ export default function ToastContainer() {
               transition={{ type: 'spring', stiffness: 380, damping: 28 }}
               onClick={() => dismissToast(toast.id)}
               role="status"
-              className="relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-ink-3/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur"
+              className="relative cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-ink-3/95 px-4 py-3 text-sm text-white shadow-2xl"
             >
               <div className="flex items-center gap-3">
                 <span

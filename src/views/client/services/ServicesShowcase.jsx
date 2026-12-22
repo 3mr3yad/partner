@@ -354,7 +354,7 @@ function Scene({ index, dir, labels, progress, reduce, onFlip, onHold }) {
   return (
     <div ref={ref} className="relative aspect-[5/4] w-full [container-type:inline-size] [perspective:1600px]">
       <motion.div className="absolute inset-0" style={reduce ? undefined : { rotateX: tiltX, rotateY: tiltY }} aria-hidden="true">
-        <div className="absolute h-[60cqw] w-[60cqw] rounded-full bg-violet-deep/35 blur-[10cqw]" style={at(CARD.x - 30, CARD.y - 30)}></div>
+        <div className="absolute h-[60cqw] w-[60cqw] rounded-full bg-[radial-gradient(closest-side,rgba(126,28,252,0.35),rgba(126,28,252,0.175)_45%,transparent)]" style={at(CARD.x - 30, CARD.y - 30)}></div>
         <Rays reduce={reduce} pulse={flip.flips} />
         <Links key={`links-${service.id}`} id={service.id} />
         <AnimatePresence>
@@ -615,7 +615,7 @@ function Showcase({ onOrder }) {
                 key={d}
                 onClick={() => step(d)}
                 aria-label={t(d < 0 ? 'home.servicesPrev' : 'home.servicesNext')}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 text-sm text-white backdrop-blur transition-colors hover:border-violet-light/60 hover:bg-violet/20"
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 text-sm text-white transition-colors hover:border-violet-light/60 hover:bg-violet/20"
               >
                 <i className={cx('fa-solid', (d < 0) !== rtl ? 'fa-arrow-left' : 'fa-arrow-right')}></i>
               </button>

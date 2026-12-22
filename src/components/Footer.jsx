@@ -7,9 +7,9 @@ export default function Footer() {
   const { t, path, switchLang } = useI18n();
 
   return (
-    <footer className="relative mt-20 overflow-hidden border-t border-white/10 bg-ink-2/60">
+    <footer className="cv-auto relative mt-20 overflow-hidden border-t border-white/10 bg-ink-2/60">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent"></div>
-      <div className="pointer-events-none absolute inset-x-0 -bottom-32 mx-auto h-64 w-[36rem] max-w-full rounded-full bg-violet/10 blur-3xl"></div>
+      <div className="pointer-events-none absolute inset-x-0 -bottom-32 mx-auto h-64 w-[36rem] max-w-full rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.1),rgba(182,81,252,0.05)_45%,transparent)]"></div>
 
       <div className="container-site relative grid gap-10 py-12 md:grid-cols-12">
         <div className="space-y-4 md:col-span-5">

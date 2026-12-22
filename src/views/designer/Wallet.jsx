@@ -57,7 +57,7 @@ export default function Wallet() {
 
         <motion.div variants={fadeUp}>
           <div className="relative h-full overflow-hidden rounded-3xl border border-violet/40 bg-gradient-to-br from-ink-3 to-ink-2 p-6 shadow-violet">
-            <div className="absolute -top-16 -end-16 h-40 w-40 animate-blob rounded-full bg-violet/25 blur-3xl"></div>
+            <div className="absolute -top-16 -end-16 h-40 w-40 animate-blob rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.25),rgba(182,81,252,0.125)_45%,transparent)]"></div>
             <div className="absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_40%,rgba(182,81,252,.08)_50%,transparent_60%)] bg-[length:200%_100%]"></div>
             <div className="relative flex items-center gap-2 text-xs font-bold text-violet">
               <span className="grid h-8 w-8 place-items-center rounded-xl bg-violet text-ink">

@@ -557,7 +557,7 @@ export default function SmartBrief() {
       <div className="card overflow-hidden">
         {/* Header */}
         <div className="relative overflow-hidden border-b border-white/10 bg-ink-3/60 p-6 sm:p-8">
-          <div className="absolute -top-20 -end-20 h-56 w-56 animate-blob rounded-full bg-violet/15 blur-3xl"></div>
+          <div className="absolute -top-20 -end-20 h-56 w-56 animate-blob rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.15),rgba(182,81,252,0.075)_45%,transparent)]"></div>
           <div className="relative mb-7 flex flex-wrap items-start justify-between gap-3">
             <div>
               <span className="kicker">

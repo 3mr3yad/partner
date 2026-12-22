@@ -36,11 +36,146 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="/fonts/Gilroy-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/brand/hero-mark.webp" as="image" type="image/webp" fetchpriority="high" />
+  <!-- Readex Pro is only for Arabic text: load it without holding up the first paint. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" /></noscript>
 </head>
 <body class="min-h-screen bg-ink">
+  <!-- preloader:start (generated; the logo paths are traced from the identity kit) -->
+  <style>
+    @property --ip-h { syntax: '<length>'; inherits: true; initial-value: 0px; }
+    html.ip-lock, html.ip-lock body { overflow: hidden; }
+    #ip { --k: 1.25; position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; overflow: hidden;
+      background: radial-gradient(60% 55% at 50% 46%, #2a0a5c 0%, #160139 48%, #10012A 100%); color: #fff;
+      -webkit-mask-image: radial-gradient(circle at 50% 47%, transparent calc(var(--ip-h) - 2px), #000 var(--ip-h));
+              mask-image: radial-gradient(circle at 50% 47%, transparent calc(var(--ip-h) - 2px), #000 var(--ip-h)); }
+    #ip.q { --k: .55; }
+    #ip .ip-grid { position: absolute; inset: -2px; opacity: .5;
+      background-image: linear-gradient(rgba(182,81,252,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(182,81,252,.08) 1px, transparent 1px);
+      background-size: 56px 56px; -webkit-mask-image: radial-gradient(circle at 50% 47%, #000, transparent 62%); mask-image: radial-gradient(circle at 50% 47%, #000, transparent 62%);
+      animation: ip-grid calc(2.4s * var(--k)) cubic-bezier(.2,.7,.2,1) both; }
+    #ip .ip-stage { position: relative; width: min(80vw, 40rem); display: grid; justify-items: center; gap: 2.4rem; animation: ip-float 5s ease-in-out calc(2.2s * var(--k)) infinite; }
+    #ip .ip-halo { position: absolute; left: 3%; top: -30%; width: 46%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(182,81,252,.55), rgba(126,28,252,.18) 55%, transparent);
+      opacity: 0; animation: ip-halo calc(1.4s * var(--k)) ease-out calc(.9s * var(--k)) forwards; }
+    #ip svg { position: relative; width: 100%; height: auto; overflow: visible; }
+    #ip .ip-icon { filter: drop-shadow(0 0 10px rgba(235,135,252,.55)); animation: ip-unglow calc(.8s * var(--k)) ease-out calc(1.5s * var(--k)) forwards; }
+    #ip .ip-s { fill: url(#ip-g); fill-opacity: 0; stroke: url(#ip-g2); stroke-width: 3.2; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1 1; stroke-dashoffset: 1; transform-box: fill-box; transform-origin: 50% 50%;
+      animation: ip-in calc(1.15s * var(--k)) cubic-bezier(.16,1,.3,1) calc((.08s + var(--i) * .12s) * var(--k)) both,
+                 ip-draw calc(1s * var(--k)) cubic-bezier(.65,0,.35,1) calc((.08s + var(--i) * .12s) * var(--k)) forwards,
+                 ip-fill calc(.7s * var(--k)) ease-out calc((.85s + var(--i) * .1s) * var(--k)) forwards; }
+    #ip .ip-l { fill: #fff; opacity: 0; transform-box: fill-box;
+      animation: ip-rise calc(.8s * var(--k)) cubic-bezier(.16,1,.3,1) calc((1.15s + var(--i) * .06s) * var(--k)) forwards; }
+    #ip .ip-shine { animation: ip-shine calc(1.1s * var(--k)) cubic-bezier(.45,0,.2,1) calc(1.75s * var(--k)) forwards; }
+    #ip .ip-meta { display: flex; align-items: center; gap: .9rem; font: 600 .72rem/1 Gilroy, system-ui, sans-serif; letter-spacing: .32em; color: rgba(210,122,252,.85);
+      opacity: 0; animation: ip-up calc(.7s * var(--k)) ease-out calc(1.4s * var(--k)) forwards; }
+    #ip .ip-bar { position: relative; width: 9.5rem; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #ip .ip-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #7E1CFC, #B651FC 50%, #EB87FC); box-shadow: 0 0 12px rgba(235,135,252,.8); }
+    #ip .ip-pct { min-width: 3ch; font-variant-numeric: tabular-nums; color: #fff; letter-spacing: .08em; }
+    #ip.wait .ip-halo { animation: ip-breathe 2.4s ease-in-out infinite; opacity: .6; }
+    /* Exit: the logo lifts away, then a hole opens from the middle with a glowing rim. */
+    #ip.out::after { content: ''; position: absolute; left: 50%; top: 47%; width: calc(var(--ip-h) * 2); height: calc(var(--ip-h) * 2); border-radius: 50%;
+      transform: translate(-50%, -50%); box-shadow: 0 0 0 1.5px rgba(235,135,252,.9), 0 0 40px 8px rgba(182,81,252,.55); opacity: 0; pointer-events: none; }
+    #ip.out { animation: ip-hole 1.15s cubic-bezier(.76,0,.24,1) .34s forwards; pointer-events: none; }
+    #ip.out::after { opacity: 1; }
+    #ip.out .ip-stage { animation: ip-away .6s cubic-bezier(.7,0,.84,0) forwards; }
+    #ip.out .ip-grid { animation: ip-gridout .8s ease-in forwards; }
+    #ip.q.out { animation-duration: .85s; animation-delay: .18s; }
+    #ip.q.out .ip-stage { animation-duration: .42s; }
+    #ip.fade { animation: ip-fade .5s ease forwards; pointer-events: none; }
+    @keyframes ip-grid { from { opacity: 0; transform: scale(1.15); } to { opacity: .5; transform: none; } }
+    @keyframes ip-in { from { transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(.86); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+    @keyframes ip-draw { to { stroke-dashoffset: 0; } }
+    @keyframes ip-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+    @keyframes ip-rise { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+    @keyframes ip-shine { from { transform: translateX(-30%) skewX(-20deg); } to { transform: translateX(130%) skewX(-20deg); } }
+    @keyframes ip-halo { 0% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; transform: scale(1.15); } to { opacity: .35; transform: scale(1); } }
+    @keyframes ip-breathe { 50% { opacity: .95; transform: scale(1.12); } }
+    @keyframes ip-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes ip-float { 50% { transform: translateY(-6px); } }
+    @keyframes ip-away { to { opacity: 0; transform: translateY(-14px) scale(.92); filter: blur(4px); } }
+    @keyframes ip-gridout { to { opacity: 0; transform: scale(1.3); } }
+    @keyframes ip-hole { to { --ip-h: 150vmax; } }
+    @keyframes ip-fade { to { opacity: 0; } }
+    @keyframes ip-unglow { to { filter: drop-shadow(0 0 0 rgba(235,135,252,0)); } }
+    @media (prefers-reduced-motion: reduce) {
+      #ip *, #ip { animation: none !important; }
+      #ip .ip-s { fill-opacity: 1; stroke-opacity: 0; } #ip .ip-l, #ip .ip-meta { opacity: 1; } #ip .ip-halo { opacity: .55; }
+      #ip.fade { animation: ip-fade .3s ease forwards !important; }
+    }
+  </style>
+  <noscript><style>#ip { display: none !important; } html.ip-lock, html.ip-lock body { overflow: auto; }</style></noscript>
+  <div id="ip" role="status" aria-label="Loading Idea Square">
+    <div class="ip-grid"></div>
+    <div class="ip-stage">
+      <div class="ip-halo"></div>
+      <svg viewBox="-6 -6 1012 370" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ip-g" gradientUnits="userSpaceOnUse" x1="0" y1="358" x2="340" y2="40"><stop offset="0" stop-color="#7E1CFC"/><stop offset=".12" stop-color="#831BFC"/><stop offset=".5" stop-color="#B752FC"/><stop offset=".6" stop-color="#CC67FC"/><stop offset=".85" stop-color="#EB87FC"/></linearGradient>
+          <linearGradient id="ip-g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D27AFC"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <linearGradient id="ip-sg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <mask id="ip-m" maskUnits="userSpaceOnUse" x="-6" y="-6" width="1012" height="370"><g fill="#fff"><path d="M 54.13 4.67 C 53.51 7.33, 41.04 67.1, 26.41 137.5 C 4.26 244.01, -0.11 266.4, 0.34 270.87 C 1.47 282.08, 9.94 293.19, 19.83 296.42 C 24.97 298.1, 57.17 305, 59.88 305 C 61.74 305, 72.89 290.47, 83.27 274.5 C 114.81 225.95, 142.11 158.99, 152.15 105.5 C 155.48 87.79, 155.45 63.73, 152.1 56.24 C 147.43 45.81, 140.81 42.44, 126.6 43.28 C 111.45 44.17, 100.98 48.65, 76.72 64.6 C 69.69 69.22, 63.65 73, 63.3 73 C 61.01 73, 97.32 43.51, 122.22 25.14 C 128.67 20.39, 133.62 16.39, 133.22 16.26 C 132.82 16.13, 116.08 12.62, 96 8.46 C 75.92 4.31, 58.54 0.67, 57.37 0.37 C 55.51 -0.09, 55.09 0.46, 54.13 4.67"/><path d="M 208.5 255.07 C 186.45 257.7, 154.78 272.07, 122.5 294.11 C 103.12 307.33, 96.46 312.71, 98.68 313.34 C 106 315.43, 285.28 352.06, 285.77 351.56 C 286.11 351.22, 287.6 345.12, 289.07 338 L 291.75 325.06 L 279.14 324.78 L 266.52 324.5 L 265.32 311.76 C 261.27 268.99, 243.19 250.94, 208.5 255.07"/><path d="M 262.59 44.27 C 262.41 44.95, 261.26 50.23, 260.04 56 C 250.65 100.31, 212.81 161.27, 147.21 237.76 C 137.66 248.9, 129.99 258.43, 130.17 258.93 C 130.35 259.43, 134.55 257.39, 139.5 254.39 C 204.59 214.9, 259.93 194.25, 308.25 191.42 C 314.71 191.04, 320 190.41, 320 190.01 C 320 189.62, 324.73 166.66, 330.5 139 C 341.67 85.47, 342.12 82.06, 338.99 73.71 C 333.72 59.62, 328.34 56.79, 293 49.53 C 277.88 46.42, 264.92 43.69, 264.21 43.46 C 263.5 43.23, 262.77 43.59, 262.59 44.27"/><path d="M 432.29 238.4 C 414.28 244.26, 404.45 261.28, 409.35 278.13 C 412.89 290.32, 420.88 296.26, 443.6 303.58 C 463.38 309.95, 468.56 314.81, 464.55 323.25 C 461.97 328.68, 457.87 330.48, 448 330.47 C 435.63 330.47, 425.98 324.44, 422.73 314.68 C 422.47 313.9, 407.16 322.12, 404.02 324.72 C 402.87 325.68, 409.63 336.31, 413.96 340.36 C 431.53 356.8, 467.45 355.95, 480.96 338.77 C 490.83 326.23, 489.36 306.1, 477.89 296.8 C 472.01 292.04, 469.44 290.83, 454.25 285.62 C 433.17 278.4, 428.99 275.23, 430.43 267.54 C 432.77 255.03, 454.36 254.94, 462.93 267.4 C 464.67 269.93, 466.26 272, 466.45 272 C 467.48 272, 484 261.77, 484 261.14 C 484 259.34, 477.97 251.17, 474.04 247.64 C 463.91 238.53, 444.85 234.31, 432.29 238.4"/><path d="M 404 97.52 L 404 195.04 L 422.75 194.77 L 441.5 194.5 L 441.75 97.25 L 442.01 0 L 423 0 L 404 0 L 404 97.52"/><path d="M 469.25 97.18 L 469.5 194.5 L 514 194.47 C 561.09 194.44, 563.07 194.29, 578.04 189.42 C 605.34 180.56, 629.15 154.39, 637.11 124.5 C 640.13 113.18, 640.85 89.84, 638.57 77.67 C 631.69 41.08, 606.21 12.7, 571.42 2.9 C 563.85 0.77, 561.42 0.66, 516.25 0.27 L 468.99 -0.14 L 469.25 97.18 M 497.75 27 L 487.5 17.01 L 494.42 21.48 C 508.96 30.88, 524.25 35.4, 546.5 36.87 C 566.89 38.22, 575.95 41.86, 587.09 53.17 C 608.3 74.71, 609.1 117.28, 588.72 139.62 C 575.24 154.41, 566.73 157.19, 533.25 157.76 L 508 158.2 L 508 97.59 L 508 36.98 L 497.75 27"/><path d="M 537.5 238.87 C 524.37 242.64, 508.92 254.99, 502.71 266.68 C 494.08 282.9, 494.08 306.1, 502.71 322.32 C 506.51 329.47, 519.11 341.84, 526.58 345.75 C 541.75 353.7, 563.88 354.21, 578.12 346.94 L 581.85 345.03 L 587.7 351.41 L 593.54 357.79 L 596.52 355.25 C 598.16 353.85, 601.71 350.72, 604.42 348.3 L 609.33 343.89 L 603.63 338.13 L 597.93 332.37 L 602.25 325.92 C 614.35 307.88, 614.38 281.21, 602.33 263.04 C 588.4 242.05, 561.43 231.99, 537.5 238.87 M 543.93 259.37 C 567.03 253.14, 588.98 269.67, 589.22 293.49 C 589.3 301.11, 587.07 310.14, 584.2 313.81 L 582.39 316.13 L 573.11 306.06 L 563.82 295.99 L 561.16 297.99 C 559.7 299.09, 556.02 302.23, 553 304.97 L 547.5 309.95 L 556.92 319.41 L 566.34 328.88 L 563.42 329.69 C 552.42 332.75, 538.24 329.38, 529.29 321.58 C 515.51 309.57, 514.37 284.03, 526.99 269.67 C 530.95 265.16, 537.72 261.04, 543.93 259.37"/><path d="M 626 279.82 C 626 324.71, 626.19 326.41, 632.09 335.32 C 639.61 346.68, 653.3 352.5, 670.79 351.78 C 685.52 351.17, 691.34 348.84, 700.08 340.09 C 710.66 329.5, 710.38 331.04, 710.77 281.25 L 711.1 239 L 700.05 239 L 689 239 L 689 277.79 C 689 316.03, 688.97 316.64, 686.75 321.03 C 680.13 334.13, 656.26 334.43, 650 321.5 C 648.1 317.58, 648 315.32, 648 278.18 L 648 239 L 637 239 L 626 239 L 626 279.82"/><path d="M 668 97.5 L 668 195 L 728 195 L 788 195 L 788 176.4 L 788 157.79 L 763.75 158.28 C 738.19 158.79, 733.23 159.46, 717.5 164.58 C 708.02 167.66, 694.48 174.21, 686.92 179.37 C 683.94 181.4, 680.38 183.82, 679 184.75 C 677.63 185.69, 683.14 180, 691.25 172.12 L 706 157.8 L 706 135.9 L 706 114 L 743 114 L 780 114 L 780 96 L 780 78 L 743 78 L 706 78 L 706 57.5 L 706 37 L 746.5 37 L 787 37 L 787 18.5 L 787 0 L 727.5 0 L 668 0 L 668 97.5"/><path d="M 754.21 244.75 C 753.12 247.91, 744.53 272.48, 735.11 299.34 C 725.7 326.2, 718 348.6, 718 349.12 C 718 349.67, 722.83 349.95, 729.67 349.78 L 741.34 349.5 L 744.5 340 L 747.67 330.5 L 770.58 330.5 L 793.5 330.5 L 796.86 340.25 L 800.22 350 L 811.11 350 C 817.1 350, 822.01 349.66, 822.02 349.25 C 822.03 348.84, 813.38 323.86, 802.8 293.75 L 783.55 239 L 769.87 239 L 756.18 239 L 754.21 244.75 M 769.58 266 C 769.99 264.94, 785.99 307.56, 786 309.75 C 786 309.89, 779.02 310, 770.5 310 C 761.98 310, 755 309.88, 755 309.72 C 755 309.39, 768.76 268.13, 769.58 266"/><path d="M 850 95.59 C 831.58 148.18, 816.36 192.06, 816.18 193.1 C 815.88 194.91, 816.77 195, 835.81 195 C 850.58 195, 856.01 194.68, 856.72 193.75 C 857.25 193.06, 871.11 152.68, 887.5 104 C 903.9 55.33, 917.73 14.82, 918.24 14 C 919 12.74, 919.07 12.77, 918.64 14.15 C 914.94 26.23, 915.3 59.97, 919.29 75 C 920.68 80.22, 930.57 109.25, 941.26 139.5 L 960.71 194.5 L 979.86 194.77 C 995.01 194.99, 999 194.77, 999 193.75 C 999 193.03, 983.77 149.26, 965.15 96.48 L 931.31 0.5 L 907.4 0.23 L 883.5 -0.03 L 850 95.59"/><path d="M 833 294.44 L 833 350 L 844 350 L 855 350 L 855 331.17 C 855 320.81, 855.19 312.15, 855.41 311.92 C 855.64 311.69, 859.58 311.73, 864.16 312 L 872.5 312.5 L 883.36 331.25 L 894.22 350 L 906.19 350 L 918.16 350 L 916.18 346.75 C 911.68 339.36, 894 309.02, 894 308.69 C 894 308.49, 896.4 306.68, 899.34 304.66 C 909.67 297.54, 914.51 288.05, 914.47 275 C 914.42 260.67, 907.2 249.18, 894.22 242.79 L 887.55 239.5 L 860.27 239.19 L 833 238.88 L 833 294.44 M 855.75 259.58 C 857.3 258.01, 881.3 259.45, 884.79 261.33 C 893.98 266.26, 895.58 279.24, 888.01 287.36 L 884.15 291.5 L 869.57 291.82 L 855 292.15 L 855 276.24 C 855 267.49, 855.34 259.99, 855.75 259.58"/><path d="M 931 294.5 L 931 350 L 965.5 350 L 1000 350 L 1000 339.5 L 1000 329 L 976.5 329 L 953 329 L 953 316.5 L 953 304 L 974 304 L 995 304 L 995 294 L 995 284 L 974 284 L 953 284 L 953 272 L 953 260 L 976 260 L 999 260 L 999 249.5 L 999 239 L 965 239 L 931 239 L 931 294.5"/></g></mask>
+          <clipPath id="ip-c1"><rect x="380" y="-20" width="640" height="228"/></clipPath>
+          <clipPath id="ip-c2"><rect x="380" y="215" width="640" height="163"/></clipPath>
+        </defs>
+        <g class="ip-icon"><path class="ip-s" pathLength="1" style="--tx:-70px;--ty:-40px;--r:-14deg;--i:0" d="M 54.13 4.67 C 53.51 7.33, 41.04 67.1, 26.41 137.5 C 4.26 244.01, -0.11 266.4, 0.34 270.87 C 1.47 282.08, 9.94 293.19, 19.83 296.42 C 24.97 298.1, 57.17 305, 59.88 305 C 61.74 305, 72.89 290.47, 83.27 274.5 C 114.81 225.95, 142.11 158.99, 152.15 105.5 C 155.48 87.79, 155.45 63.73, 152.1 56.24 C 147.43 45.81, 140.81 42.44, 126.6 43.28 C 111.45 44.17, 100.98 48.65, 76.72 64.6 C 69.69 69.22, 63.65 73, 63.3 73 C 61.01 73, 97.32 43.51, 122.22 25.14 C 128.67 20.39, 133.62 16.39, 133.22 16.26 C 132.82 16.13, 116.08 12.62, 96 8.46 C 75.92 4.31, 58.54 0.67, 57.37 0.37 C 55.51 -0.09, 55.09 0.46, 54.13 4.67"/><path class="ip-s" pathLength="1" style="--tx:60px;--ty:-60px;--r:12deg;--i:1" d="M 262.59 44.27 C 262.41 44.95, 261.26 50.23, 260.04 56 C 250.65 100.31, 212.81 161.27, 147.21 237.76 C 137.66 248.9, 129.99 258.43, 130.17 258.93 C 130.35 259.43, 134.55 257.39, 139.5 254.39 C 204.59 214.9, 259.93 194.25, 308.25 191.42 C 314.71 191.04, 320 190.41, 320 190.01 C 320 189.62, 324.73 166.66, 330.5 139 C 341.67 85.47, 342.12 82.06, 338.99 73.71 C 333.72 59.62, 328.34 56.79, 293 49.53 C 277.88 46.42, 264.92 43.69, 264.21 43.46 C 263.5 43.23, 262.77 43.59, 262.59 44.27"/><path class="ip-s" pathLength="1" style="--tx:30px;--ty:70px;--r:-10deg;--i:2" d="M 208.5 255.07 C 186.45 257.7, 154.78 272.07, 122.5 294.11 C 103.12 307.33, 96.46 312.71, 98.68 313.34 C 106 315.43, 285.28 352.06, 285.77 351.56 C 286.11 351.22, 287.6 345.12, 289.07 338 L 291.75 325.06 L 279.14 324.78 L 266.52 324.5 L 265.32 311.76 C 261.27 268.99, 243.19 250.94, 208.5 255.07"/></g>
+        <g clip-path="url(#ip-c1)"><path class="ip-l" style="--i:0" d="M 404 97.52 L 404 195.04 L 422.75 194.77 L 441.5 194.5 L 441.75 97.25 L 442.01 0 L 423 0 L 404 0 L 404 97.52"/><path class="ip-l" style="--i:1" d="M 469.25 97.18 L 469.5 194.5 L 514 194.47 C 561.09 194.44, 563.07 194.29, 578.04 189.42 C 605.34 180.56, 629.15 154.39, 637.11 124.5 C 640.13 113.18, 640.85 89.84, 638.57 77.67 C 631.69 41.08, 606.21 12.7, 571.42 2.9 C 563.85 0.77, 561.42 0.66, 516.25 0.27 L 468.99 -0.14 L 469.25 97.18 M 497.75 27 L 487.5 17.01 L 494.42 21.48 C 508.96 30.88, 524.25 35.4, 546.5 36.87 C 566.89 38.22, 575.95 41.86, 587.09 53.17 C 608.3 74.71, 609.1 117.28, 588.72 139.62 C 575.24 154.41, 566.73 157.19, 533.25 157.76 L 508 158.2 L 508 97.59 L 508 36.98 L 497.75 27"/><path class="ip-l" style="--i:2" d="M 668 97.5 L 668 195 L 728 195 L 788 195 L 788 176.4 L 788 157.79 L 763.75 158.28 C 738.19 158.79, 733.23 159.46, 717.5 164.58 C 708.02 167.66, 694.48 174.21, 686.92 179.37 C 683.94 181.4, 680.38 183.82, 679 184.75 C 677.63 185.69, 683.14 180, 691.25 172.12 L 706 157.8 L 706 135.9 L 706 114 L 743 114 L 780 114 L 780 96 L 780 78 L 743 78 L 706 78 L 706 57.5 L 706 37 L 746.5 37 L 787 37 L 787 18.5 L 787 0 L 727.5 0 L 668 0 L 668 97.5"/><path class="ip-l" style="--i:3" d="M 850 95.59 C 831.58 148.18, 816.36 192.06, 816.18 193.1 C 815.88 194.91, 816.77 195, 835.81 195 C 850.58 195, 856.01 194.68, 856.72 193.75 C 857.25 193.06, 871.11 152.68, 887.5 104 C 903.9 55.33, 917.73 14.82, 918.24 14 C 919 12.74, 919.07 12.77, 918.64 14.15 C 914.94 26.23, 915.3 59.97, 919.29 75 C 920.68 80.22, 930.57 109.25, 941.26 139.5 L 960.71 194.5 L 979.86 194.77 C 995.01 194.99, 999 194.77, 999 193.75 C 999 193.03, 983.77 149.26, 965.15 96.48 L 931.31 0.5 L 907.4 0.23 L 883.5 -0.03 L 850 95.59"/></g>
+        <g clip-path="url(#ip-c2)"><path class="ip-l" style="--i:2" d="M 432.29 238.4 C 414.28 244.26, 404.45 261.28, 409.35 278.13 C 412.89 290.32, 420.88 296.26, 443.6 303.58 C 463.38 309.95, 468.56 314.81, 464.55 323.25 C 461.97 328.68, 457.87 330.48, 448 330.47 C 435.63 330.47, 425.98 324.44, 422.73 314.68 C 422.47 313.9, 407.16 322.12, 404.02 324.72 C 402.87 325.68, 409.63 336.31, 413.96 340.36 C 431.53 356.8, 467.45 355.95, 480.96 338.77 C 490.83 326.23, 489.36 306.1, 477.89 296.8 C 472.01 292.04, 469.44 290.83, 454.25 285.62 C 433.17 278.4, 428.99 275.23, 430.43 267.54 C 432.77 255.03, 454.36 254.94, 462.93 267.4 C 464.67 269.93, 466.26 272, 466.45 272 C 467.48 272, 484 261.77, 484 261.14 C 484 259.34, 477.97 251.17, 474.04 247.64 C 463.91 238.53, 444.85 234.31, 432.29 238.4"/><path class="ip-l" style="--i:3" d="M 537.5 238.87 C 524.37 242.64, 508.92 254.99, 502.71 266.68 C 494.08 282.9, 494.08 306.1, 502.71 322.32 C 506.51 329.47, 519.11 341.84, 526.58 345.75 C 541.75 353.7, 563.88 354.21, 578.12 346.94 L 581.85 345.03 L 587.7 351.41 L 593.54 357.79 L 596.52 355.25 C 598.16 353.85, 601.71 350.72, 604.42 348.3 L 609.33 343.89 L 603.63 338.13 L 597.93 332.37 L 602.25 325.92 C 614.35 307.88, 614.38 281.21, 602.33 263.04 C 588.4 242.05, 561.43 231.99, 537.5 238.87 M 543.93 259.37 C 567.03 253.14, 588.98 269.67, 589.22 293.49 C 589.3 301.11, 587.07 310.14, 584.2 313.81 L 582.39 316.13 L 573.11 306.06 L 563.82 295.99 L 561.16 297.99 C 559.7 299.09, 556.02 302.23, 553 304.97 L 547.5 309.95 L 556.92 319.41 L 566.34 328.88 L 563.42 329.69 C 552.42 332.75, 538.24 329.38, 529.29 321.58 C 515.51 309.57, 514.37 284.03, 526.99 269.67 C 530.95 265.16, 537.72 261.04, 543.93 259.37"/><path class="ip-l" style="--i:4" d="M 626 279.82 C 626 324.71, 626.19 326.41, 632.09 335.32 C 639.61 346.68, 653.3 352.5, 670.79 351.78 C 685.52 351.17, 691.34 348.84, 700.08 340.09 C 710.66 329.5, 710.38 331.04, 710.77 281.25 L 711.1 239 L 700.05 239 L 689 239 L 689 277.79 C 689 316.03, 688.97 316.64, 686.75 321.03 C 680.13 334.13, 656.26 334.43, 650 321.5 C 648.1 317.58, 648 315.32, 648 278.18 L 648 239 L 637 239 L 626 239 L 626 279.82"/><path class="ip-l" style="--i:5" d="M 754.21 244.75 C 753.12 247.91, 744.53 272.48, 735.11 299.34 C 725.7 326.2, 718 348.6, 718 349.12 C 718 349.67, 722.83 349.95, 729.67 349.78 L 741.34 349.5 L 744.5 340 L 747.67 330.5 L 770.58 330.5 L 793.5 330.5 L 796.86 340.25 L 800.22 350 L 811.11 350 C 817.1 350, 822.01 349.66, 822.02 349.25 C 822.03 348.84, 813.38 323.86, 802.8 293.75 L 783.55 239 L 769.87 239 L 756.18 239 L 754.21 244.75 M 769.58 266 C 769.99 264.94, 785.99 307.56, 786 309.75 C 786 309.89, 779.02 310, 770.5 310 C 761.98 310, 755 309.88, 755 309.72 C 755 309.39, 768.76 268.13, 769.58 266"/><path class="ip-l" style="--i:6" d="M 833 294.44 L 833 350 L 844 350 L 855 350 L 855 331.17 C 855 320.81, 855.19 312.15, 855.41 311.92 C 855.64 311.69, 859.58 311.73, 864.16 312 L 872.5 312.5 L 883.36 331.25 L 894.22 350 L 906.19 350 L 918.16 350 L 916.18 346.75 C 911.68 339.36, 894 309.02, 894 308.69 C 894 308.49, 896.4 306.68, 899.34 304.66 C 909.67 297.54, 914.51 288.05, 914.47 275 C 914.42 260.67, 907.2 249.18, 894.22 242.79 L 887.55 239.5 L 860.27 239.19 L 833 238.88 L 833 294.44 M 855.75 259.58 C 857.3 258.01, 881.3 259.45, 884.79 261.33 C 893.98 266.26, 895.58 279.24, 888.01 287.36 L 884.15 291.5 L 869.57 291.82 L 855 292.15 L 855 276.24 C 855 267.49, 855.34 259.99, 855.75 259.58"/><path class="ip-l" style="--i:7" d="M 931 294.5 L 931 350 L 965.5 350 L 1000 350 L 1000 339.5 L 1000 329 L 976.5 329 L 953 329 L 953 316.5 L 953 304 L 974 304 L 995 304 L 995 294 L 995 284 L 974 284 L 953 284 L 953 272 L 953 260 L 976 260 L 999 260 L 999 249.5 L 999 239 L 965 239 L 931 239 L 931 294.5"/></g>
+        <g mask="url(#ip-m)"><rect class="ip-shine" x="-260" y="-6" width="300" height="370" fill="url(#ip-sg)"/></g>
+      </svg>
+      <div class="ip-meta" aria-hidden="true"><span class="ip-bar"><span class="ip-fill"></span></span><span class="ip-pct">000</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var d = document, root = d.documentElement, ip = d.getElementById('ip');
+      if (!ip) return;
+      root.classList.add('ip-lock');
+      var quick = false;
+      try { quick = sessionStorage.getItem('ip-seen') === '1'; sessionStorage.setItem('ip-seen', '1'); } catch (e) {}
+      if (quick) ip.className = 'q';
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var canHole = !!(window.CSS && CSS.supports && CSS.supports('mask-image', 'radial-gradient(circle, #000, transparent)')) && 'registerProperty' in CSS;
+      var t0 = performance.now(), minMs = reduce ? 250 : quick ? 1400 : 3100;
+      var goal = 6, shown = 0, ready = false, done = false;
+      var bar = ip.querySelector('.ip-fill'), pct = ip.querySelector('.ip-pct');
+      function at(v) { if (v > goal) goal = v; }
+      if (d.readyState !== 'loading') at(22); else d.addEventListener('DOMContentLoaded', function () { at(22); });
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { at(40); });
+      var img = new Image(); img.onload = img.onerror = function () { at(68); }; img.src = '/brand/hero-mark.webp';
+      window.addEventListener('load', function () { at(84); });
+      window.__ideaReady = function () { ready = true; };
+      setTimeout(function () { ready = true; }, 7000); // never hold the page hostage
+      function finish() {
+        done = true;
+        bar.style.transform = 'scaleX(1)'; pct.textContent = '100';
+        window.__ideaRevealed = true;
+        root.classList.remove('ip-lock');
+        try { window.dispatchEvent(new Event('idea:reveal')); } catch (e) {}
+        ip.classList.add(reduce || !canHole ? 'fade' : 'out');
+        var gone = function () { if (ip.parentNode) ip.parentNode.removeChild(ip); };
+        ip.addEventListener('animationend', function (e) { if (e.target === ip) gone(); });
+        setTimeout(gone, 2000);
+      }
+      function tick(now) {
+        if (done) return;
+        var t = now - t0;
+        var cap = Math.min(ready ? 100 : Math.min(94, goal + t / 260), (100 * t) / minMs);
+        shown += (cap - shown) * (ready ? 0.16 : 0.06);
+        bar.style.transform = 'scaleX(' + (shown / 100).toFixed(4) + ')';
+        pct.textContent = ('00' + Math.min(100, Math.round(shown))).slice(-3);
+        if (t > minMs && !ready) ip.classList.add('wait');
+        if (ready && t > minMs && shown > 99.4) return finish();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <!-- preloader:end -->
   <div id="root" class="min-h-screen flex flex-col"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

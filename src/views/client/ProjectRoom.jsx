@@ -218,7 +218,7 @@ export default function ProjectRoom() {
     <Page className="space-y-6">
       {/* Header + tracker */}
       <div className="card relative overflow-hidden p-5 sm:p-7">
-        <div className="absolute -top-24 -start-24 h-64 w-64 rounded-full bg-violet/10 blur-3xl"></div>
+        <div className="absolute -top-24 -start-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.1),rgba(182,81,252,0.05)_45%,transparent)]"></div>
         <div className="relative mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">

@@ -4,6 +4,7 @@ import { useI18n } from '../../../i18n/I18nProvider';
 import { HIGHLIGHTS } from '../../../data/content';
 import { EASE, fadeUp, stagger } from '../../../lib/motion';
 import { smoothScrollTo } from '../../../lib/smoothScroll';
+import { useRevealed } from '../../../lib/reveal';
 import { CountUp, ForwardArrow } from '../../../components/ui';
 import HeroArt from './HeroArt';
 
@@ -151,6 +152,7 @@ function HeroStats() {
 
 function HeroSection({ onStart }) {
   const { t, m, lang } = useI18n();
+  const revealed = useRevealed();
 
   const scrollToPackages = (e) => {
     e.preventDefault();
@@ -162,13 +164,13 @@ function HeroSection({ onStart }) {
     <section aria-labelledby="hero-title" className="relative isolate mx-[calc(50%-50vw)] -mt-6 overflow-x-clip bg-ink sm:-mt-10">
       {/* Background blooms */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute -left-40 top-[38rem] h-[38rem] w-[38rem] rounded-full bg-ink-glow/90 blur-[120px]"></div>
-        <div className="absolute -right-24 top-10 h-[34rem] w-[34rem] rounded-full bg-violet-deep/15 blur-[140px]"></div>
+        <div className="absolute -left-64 top-[30rem] h-[54rem] w-[54rem] rounded-full bg-[radial-gradient(closest-side,rgba(51,2,111,0.9),rgba(51,2,111,0.45)_45%,transparent)]"></div>
+        <div className="absolute -right-48 -top-16 h-[50rem] w-[50rem] rounded-full bg-[radial-gradient(closest-side,rgba(126,28,252,0.15),rgba(126,28,252,0.075)_45%,transparent)]"></div>
       </div>
 
       <div className="container-site pt-10 lg:pt-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.12fr] lg:gap-6">
-          <motion.div variants={stagger(0.12)} initial="hidden" animate="show" className="relative z-10">
+          <motion.div variants={stagger(0.12)} initial="hidden" animate={revealed ? 'show' : 'hidden'} className="relative z-10">
             <motion.h1
               id="hero-title"
               variants={fadeUp}

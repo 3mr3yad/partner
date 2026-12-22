@@ -147,7 +147,7 @@ export function Modal({ open, onClose, children, className }) {
               className
             )}
           >
-            <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-48 rounded-full bg-violet/20 blur-3xl"></div>
+            <div className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.2),rgba(182,81,252,0.1)_45%,transparent)]"></div>
             <div className="relative">{children}</div>
           </motion.div>
         </motion.div>

@@ -90,7 +90,7 @@ function Packages({ onSelect }) {
 function HowItWorks() {
   const { t, m } = useI18n();
   return (
-    <section className="card relative overflow-hidden p-6 sm:p-10">
+    <section className="card cv-auto relative overflow-hidden p-6 sm:p-10">
       <div className="bg-dots absolute inset-0 opacity-60"></div>
       <div className="relative">
         <SectionHeading center kicker={t('home.howKicker')} title={t('home.howTitle')} />
@@ -140,10 +140,10 @@ function CtaBand({ onStart }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, ease: EASE }}
-      className="relative overflow-hidden rounded-[2rem] border border-violet/30 bg-gradient-to-br from-ink-3 via-ink-2 to-ink p-8 text-center sm:p-14"
+      className="cv-auto relative overflow-hidden rounded-[2rem] border border-violet/30 bg-gradient-to-br from-ink-3 via-ink-2 to-ink p-8 text-center sm:p-14"
     >
       <div className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"></div>
-      <div className="absolute -top-20 start-0 end-0 mx-auto h-56 w-[28rem] animate-blob rounded-full bg-violet/25 blur-3xl"></div>
+      <div className="absolute -top-20 start-0 end-0 mx-auto h-56 w-[28rem] animate-blob rounded-full bg-[radial-gradient(closest-side,rgba(182,81,252,0.25),rgba(182,81,252,0.125)_45%,transparent)]"></div>
       <div className="relative space-y-5">
         <motion.div
           animate={{ rotate: [0, -8, 8, 0], scale: [1, 1.08, 1] }}

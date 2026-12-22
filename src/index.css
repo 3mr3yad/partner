@@ -55,6 +55,10 @@
 }
 
 @layer components {
+  /* Below-the-fold blocks: the browser skips their layout and paint (and their animations)
+     until they come near the screen. Only for blocks that clip their own overflow. */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+
   /* One content column for the whole site: same width and same side margins everywhere.
      Full-width sections stretch their background to the screen edges and put their content
      back inside this column. */
@@ -63,7 +67,7 @@
   }
 
   .card {
-    @apply rounded-3xl border border-white/[0.07] bg-ink-2/80 shadow-card backdrop-blur;
+    @apply rounded-3xl border border-white/[0.07] bg-ink-2/90 shadow-card;
   }
   .input {
     @apply w-full rounded-2xl border border-white/10 bg-ink/60 px-4 py-3 text-sm text-white outline-none transition
@@ -83,14 +87,14 @@
     @apply btn bg-gradient-to-r from-violet-light to-violet text-ink shadow-violet-sm hover:brightness-110 hover:shadow-violet;
   }
   .btn-ghost {
-    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-violet/50 hover:bg-white/10;
+    @apply btn border border-white/15 bg-white/5 text-white hover:border-violet/50 hover:bg-white/10;
   }
   /* Hero-size primary button */
   .btn-brand {
     @apply btn bg-gradient-to-r from-violet-light to-violet text-ink shadow-violet hover:brightness-110 hover:shadow-[0_16px_50px_-10px_rgba(182,81,252,.85)];
   }
   .btn-outline {
-    @apply btn border-2 border-violet/70 bg-ink/60 text-white backdrop-blur hover:border-violet-light hover:bg-violet/10;
+    @apply btn border-2 border-violet/70 bg-ink/70 text-white hover:border-violet-light hover:bg-violet/10;
   }
   /* Secondary solid action: the deep end of the logo gradient */
   .btn-secondary {

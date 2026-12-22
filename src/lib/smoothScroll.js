@@ -10,7 +10,7 @@ export function startSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.1,
+    lerp: 0.15, // follows the wheel closely, so scrolling feels light, not floaty
     allowNestedScroll: true, // inner scroll areas (e.g. the project chat) keep their own scrolling
   });
   return lenis;

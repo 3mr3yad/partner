@@ -85,7 +85,7 @@ export default function Header() {
       ref={headerRef}
       className={cx(
         'sticky top-0 z-40 border-b transition-all duration-300',
-        scrolled ? 'border-white/10 bg-ink/80 shadow-[0_10px_30px_-15px_rgba(0,0,0,.8)] backdrop-blur-xl' : 'border-transparent bg-ink'
+        scrolled ? 'border-white/10 bg-ink/85 shadow-[0_10px_30px_-15px_rgba(0,0,0,.8)] backdrop-blur-md' : 'border-transparent bg-ink'
       )}
     >
       <div className="container-site">
