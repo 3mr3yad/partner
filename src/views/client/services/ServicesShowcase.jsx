@@ -28,7 +28,7 @@ import { ForwardArrow } from '../../../components/ui';
  * {id}-tile.webp (the 3D glass artwork of each service, cropped from the Figma renders).
  */
 
-const SLIDE_MS = 7000;
+const SLIDE_MS = 8000;
 const FLIP_S = 1.05;
 const pad = (n) => String(n).padStart(2, '0');
 const SCENE_BG = '#140134';
@@ -490,7 +490,6 @@ function Showcase({ onOrder }) {
   const tabVisible = useTabVisible();
   // index: the active service; turn: counts changes; dir: which way the card turns.
   const [{ index, turn, dir }, setDial] = useState({ index: 0, turn: 0, dir: 1 });
-  const [hovered, setHovered] = useState(false); // reading the copy
   const [holding, setHolding] = useState(false); // dragging the hand
   const progress = useMotionValue(0);
   const n = SERVICES.length;
@@ -510,8 +509,8 @@ function Showcase({ onOrder }) {
   };
   const step = (d) => go(index + d, d);
 
-  // Auto-advance (clockwise) while the section is on screen and nobody is pointing at it.
-  const playing = !reduce && onScreen && tabVisible && !hovered && !holding;
+  // Auto-advance every 8s while the section is on screen; only a drag of the hand pauses it.
+  const playing = !reduce && onScreen && tabVisible && !holding;
   useEffect(() => {
     if (!playing) return undefined;
     let raf;
@@ -574,7 +573,7 @@ function Showcase({ onOrder }) {
 
       <div className="container-site relative pt-10 lg:pt-16">
         <div className="grid items-center gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
-          <div role="tabpanel" aria-live="polite" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+          <div role="tabpanel" aria-live="polite">
             <div className="mb-6 flex items-center gap-3 text-sm font-semibold text-mist">
               <span className="h-1.5 w-1.5 rounded-full bg-violet shadow-violet-sm"></span>
               {t('home.servicesKicker')}
